@@ -94,10 +94,12 @@ class DetailsDesktopHero extends ConsumerWidget {
               // Bound decoded bitmap; plugin-supplied backdrops are often
               // already at source resolution (no size negotiation), so a 4K
               // poster decoded at native size would burn ~33 MB.
-              memCacheWidth:
-                  (MediaQuery.sizeOf(context).width *
-                          MediaQuery.devicePixelRatioOf(context))
-                      .round(),
+              memCacheWidth: ImageUtils.coverDecodeWidth(
+  context,
+  width: MediaQuery.sizeOf(context).width,
+  height: MediaQuery.sizeOf(context).height,
+  sourceAspectRatio: ImageUtils.backdropAspectRatio,
+),
               errorWidget: (_, _, _) => ThumbnailErrorPlaceholder(
                 label: displayItem.title,
                 isBackdrop: true,
