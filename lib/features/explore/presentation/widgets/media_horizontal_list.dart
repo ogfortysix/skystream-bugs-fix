@@ -223,6 +223,9 @@ class _MediaHorizontalListState extends State<MediaHorizontalList> {
                         initialMediaList: widget.mediaList,
                         category: widget.category,
                         onTap: widget.onTap,
+                        providerSection: widget.category == ViewAllCategory.providerContent
+                            ? widget.title
+                            : null,
                       ),
                     ).push<void>(context);
                   },
