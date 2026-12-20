@@ -138,10 +138,25 @@ class _MediaHorizontalListState extends State<MediaHorizontalList> {
     final l10n = AppLocalizations.of(context)!;
 
     final isDesktop = context.isDesktop;
+final screenWidth = MediaQuery.sizeOf(context).width;
 
-    final double cardWidth = isDesktop
-        ? (_isPortrait ? 200.0 : 300.0)
-        : (_isPortrait ? 130.0 : 200.0);
+final double portraitCardWidth;
+
+if (screenWidth < 600) {
+  portraitCardWidth = 130;
+} else if (screenWidth < 1024) {
+  portraitCardWidth = 160;
+} else if (screenWidth < 2048) {
+  portraitCardWidth = 200;
+} else if (screenWidth < 3000) {
+  portraitCardWidth = 220;
+} else {
+  portraitCardWidth = 260;
+}
+
+final double cardWidth = _isPortrait
+    ? portraitCardWidth
+    : portraitCardWidth * 1.5;
 
     final double imageHeight = cardWidth / (_isPortrait ? (2 / 3) : (16 / 9));
     final double listHeight = imageHeight + 40.0;
