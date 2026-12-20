@@ -24,15 +24,15 @@ enum ViewAllCategory {
   trending,
   trendingTV,
 
-  /// Provider-sourced content from the home screen.
-  /// No TMDB pagination — shows only the initial list.
-  providerContent,
+  /// Provider-sourced content from the CloudStream home screen.
+providerContent,
 }
 
 class ViewAllScreen extends ConsumerStatefulWidget {
   final String title;
   final List<MultimediaItem> initialMediaList;
   final ViewAllCategory category;
+  final String? providerSection;
 
   /// Custom tap handler for items (used by provider content to go to
   /// DetailsRoute instead of TmdbDetailsRoute).
@@ -43,6 +43,7 @@ class ViewAllScreen extends ConsumerStatefulWidget {
     required this.title,
     required this.initialMediaList,
     required this.category,
+    this.providerSection,
     this.onTap,
   });
 
