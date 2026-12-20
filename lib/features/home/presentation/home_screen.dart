@@ -855,8 +855,8 @@ class _ProviderSelectorDialogState extends State<_ProviderSelectorDialog> {
 
     final screenSize = MediaQuery.sizeOf(context);
 
-final dialogWidth = (screenSize.width * 0.75).clamp(
-  320.0,
+final dialogWidth = (screenSize.width * 0.90).clamp(
+  0.0,
   900.0,
 );
 
