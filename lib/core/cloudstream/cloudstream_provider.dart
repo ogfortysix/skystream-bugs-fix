@@ -144,7 +144,7 @@ class CloudStreamProvider extends SkyStreamProvider {
       (e) => e.mainPage(
         name,
         page: page,
-        section: info.sections.isEmpty ? null : section,
+        section: section,
         plugin: _pluginPath,
       ),
       kind: 'mainPage',
