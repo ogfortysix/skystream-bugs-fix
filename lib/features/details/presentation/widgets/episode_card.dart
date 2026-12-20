@@ -596,23 +596,28 @@ class EpisodeCard extends HookConsumerWidget {
             child: AspectRatio(
               aspectRatio: 16 / 9,
               child: CachedNetworkImage(
-                imageUrl: episode.posterUrl ?? '',
-                // A CloudStream extension's artwork can need its headers.
-                httpHeaders: artworkHeaders(parentItem),
-                fit: BoxFit.cover,
-                errorWidget: (context, url, error) =>
-                    const ThumbnailErrorPlaceholder(),
-                placeholder: (context, url) => Container(
-                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                  child: const Center(
-                    child: SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                  ),
-                ),
-              ),
+  imageUrl: episode.posterUrl ?? '',
+  httpHeaders: artworkHeaders(parentItem),
+  memCacheWidth: ImageUtils.coverDecodeWidth(
+    context,
+    width: 140,
+    height: 140 * 9 / 16,
+    sourceAspectRatio: ImageUtils.backdropAspectRatio,
+  ),
+  fit: BoxFit.cover,
+  errorWidget: (context, url, error) =>
+      const ThumbnailErrorPlaceholder(),
+  placeholder: (context, url) => Container(
+    color: Theme.of(context).colorScheme.surfaceContainerHighest,
+    child: const Center(
+      child: SizedBox(
+        width: 20,
+        height: 20,
+        child: CircularProgressIndicator(strokeWidth: 2),
+      ),
+    ),
+  ),
+),
             ),
           ),
         ),
