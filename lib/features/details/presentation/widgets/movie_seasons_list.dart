@@ -272,14 +272,20 @@ class _MovieSeasonsListState extends ConsumerState<MovieSeasonsList> {
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(10),
                                 child: CachedNetworkImage(
-                                  imageUrl: season.posterImageUrl ?? '',
-                                  fit: BoxFit.cover,
-                                  width: double.infinity,
-                                  errorWidget: (_, _, _) =>
-                                      ThumbnailErrorPlaceholder(
-                                        label: season.name,
-                                      ),
-                                ),
+  imageUrl: season.posterImageUrl ?? '',
+  memCacheWidth: ImageUtils.coverDecodeWidth(
+    context,
+    width: 120,
+    height: 120,
+    sourceAspectRatio: ImageUtils.posterAspectRatio,
+  ),
+  fit: BoxFit.cover,
+  width: double.infinity,
+  errorWidget: (_, _, _) =>
+      ThumbnailErrorPlaceholder(
+        label: season.name,
+      ),
+),
                               ),
                             ),
                             const SizedBox(height: 8),
