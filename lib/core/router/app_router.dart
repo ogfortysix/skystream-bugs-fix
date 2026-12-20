@@ -234,11 +234,14 @@ class ViewAllRouteExtra {
     required this.initialMediaList,
     required this.category,
     this.onTap,
+    this.providerSection,
   });
+
   final String title;
   final List<MultimediaItem> initialMediaList;
   final ViewAllCategory category;
   final void Function(MultimediaItem item)? onTap;
+  final String? providerSection;
 }
 
 // --- Route Extra Codec ---
@@ -280,15 +283,16 @@ class _RouteExtraEncoder extends Converter<Object?, Object?> {
       };
     }
     if (input is ViewAllRouteExtra) {
-      return <String, dynamic>{
-        '_type': 'ViewAllRouteExtra',
-        'title': input.title,
-        'initialMediaList':
-            input.initialMediaList.map((e) => e.toJson()).toList(),
-        'category': input.category.name,
-        // onTap is a callback — cannot be serialized; will be null on restore.
-      };
-    }
+  return <String, dynamic>{
+    '_type': 'ViewAllRouteExtra',
+    'title': input.title,
+    'initialMediaList':
+        input.initialMediaList.map((e) => e.toJson()).toList(),
+    'category': input.category.name,
+    'providerSection': input.providerSection,
+    // onTap is a callback — cannot be serialized; will be null on restore.
+  };
+}
     return input;
   }
 }
@@ -344,6 +348,7 @@ class _RouteExtraDecoder extends Converter<Object?, Object?> {
             (c) => c.name == map['category'],
             orElse: () => ViewAllCategory.trending,
           ),
+          providerSection: map['providerSection'] as String?,
           // onTap cannot be restored — callers must handle null.
         );
       default:
@@ -404,6 +409,7 @@ class ViewAllRoute extends GoRouteData with $ViewAllRoute {
       initialMediaList: $extra.initialMediaList,
       category: $extra.category,
       onTap: $extra.onTap,
+      providerSection: $extra.providerSection,
     );
   }
 }
