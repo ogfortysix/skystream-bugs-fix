@@ -669,35 +669,43 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     );
   }
 
-  Widget _buildCarouselShimmer(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    final heroHeight = size.height * 0.60;
-    final isDesktop =
-        size.width > LayoutConstants.exploreCarouselDesktopBreakpoint;
+Widget _buildCarouselShimmer(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
 
-    if (isDesktop) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: LayoutConstants.dashboardContentPadding,
-          vertical: LayoutConstants.spacingSm,
-        ),
-        child: SizedBox(
-          height: heroHeight,
-          width: double.infinity,
-          child: ShimmerPlaceholder(borderRadius: 18),
-        ),
-      );
-    } else {
-      return SizedBox(
+  final isDesktop =
+      size.width >= LayoutConstants.exploreCarouselDesktopBreakpoint;
+
+  final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60))
+      .clamp(
+        isDesktop ? 420.0 : 320.0,
+        isDesktop ? 760.0 : 620.0,
+      )
+      .toDouble();
+
+  if (isDesktop) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: LayoutConstants.dashboardContentPadding,
+        vertical: LayoutConstants.spacingSm,
+      ),
+      child: SizedBox(
         height: heroHeight,
         width: double.infinity,
-        child: ShimmerPlaceholder.rectangular(
-          width: double.infinity,
-          height: heroHeight,
-          borderRadius: 0,
-        ),
-      );
-    }
+        child: ShimmerPlaceholder(borderRadius: 18),
+      ),
+    );
+  }
+
+  return SizedBox(
+    height: heroHeight,
+    width: double.infinity,
+    child: ShimmerPlaceholder.rectangular(
+      width: double.infinity,
+      height: heroHeight,
+      borderRadius: 0,
+    ),
+  );
+}
   }
 
   Widget _buildListShimmer(BuildContext context) {
