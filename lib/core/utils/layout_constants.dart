@@ -15,7 +15,7 @@ class LayoutConstants {
   static const double detailsExpandedHeightDesktop = 300;
 
   // Explore carousel: use same breakpoint as [ResponsiveBreakpoints.desktopBreakpoint]
-  static const double exploreCarouselDesktopBreakpoint = 900;
+  static const double exploreCarouselDesktopBreakpoint = 1024;
 
   // Carousel hero aspect ratio (e.g. 16/9)
   static const double carouselHeroAspectRatio = 16 / 9;
