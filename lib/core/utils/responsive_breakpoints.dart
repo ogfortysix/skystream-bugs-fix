@@ -4,7 +4,7 @@ enum DeviceScreenType { mobile, tablet, desktop }
 
 class ResponsiveBreakpoints {
   static const double tabletBreakpoint = 600;
-  static const double desktopBreakpoint = 900;
+  static const double desktopBreakpoint = 1024;
 
   static DeviceScreenType getDeviceType(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
@@ -38,16 +38,6 @@ extension ResponsiveContext on BuildContext {
   bool get isDesktop => ResponsiveBreakpoints.isDesktop(this);
   bool get isTabletOrLarger => ResponsiveBreakpoints.isTabletOrLarger(this);
 
-  /// Whether this surface is being driven by directional focus movement - a
-  /// remote, a D-pad, a gamepad stick - rather than by a pointer.
-  ///
-  /// This is an input model declared by the host through
-  /// [MediaQueryData.navigationMode], not a device class: [DeviceProfile.isTv]
-  /// is the single authority for "is this a television". Nothing in this app
-  /// declares directional navigation and Flutter's default is
-  /// [NavigationMode.traditional], so on a real Android TV this getter is
-  /// false. Ask [DeviceProfile.isTv] for the device and a breakpoint above for
-  /// the size.
   bool get isDirectionalNavigation =>
       MediaQuery.maybeNavigationModeOf(this) == NavigationMode.directional;
 }
