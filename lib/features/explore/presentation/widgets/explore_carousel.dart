@@ -726,7 +726,7 @@ final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60)).clamp(
             child: _buildLogo(logoUrl, title, isDesktop: isDesktop),
           )
         else
-          _buildTitleFallback(title, isDesktop: isDesktop),
+          _buildTitleFallback(context, title, isDesktop: isDesktop),
         Wrap(
           alignment: isDesktop ? WrapAlignment.start : WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
@@ -776,50 +776,92 @@ final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60)).clamp(
     );
   }
 
-  Widget _buildLogo(String logoUrl, String title, {bool isDesktop = false}) {
-    if (logoUrl.toLowerCase().endsWith('.svg')) {
-      return SvgPicture.network(
-        logoUrl,
-        height: 140,
-        width: 300,
-        fit: BoxFit.contain,
-        placeholderBuilder: (context) =>
-            const SizedBox(height: 140, width: 300),
-        errorBuilder: (context, error, stackTrace) =>
-            _buildTitleFallback(title, isDesktop: isDesktop),
-      );
-    }
-    return CachedNetworkImage(
-      imageUrl: logoUrl,
-      height: 140,
-      width: 300,
+  Widget _buildLogo(
+  String logoUrl,
+  String title, {
+  bool isDesktop = false,
+}) {
+  final screenWidth = MediaQuery.sizeOf(context).width;
+
+  final logoWidth = screenWidth < 600
+      ? 220.0
+      : screenWidth < 1024
+          ? 260.0
+          : screenWidth < 2048
+              ? 300.0
+              : screenWidth < 3000
+                  ? 360.0
+                  : 420.0;
+
+  final logoHeight = logoWidth * (140 / 300);
+
+  if (logoUrl.toLowerCase().endsWith('.svg')) {
+    return SvgPicture.network(
+      logoUrl,
+      height: logoHeight,
+      width: logoWidth,
       fit: BoxFit.contain,
-      alignment: Alignment.bottomCenter,
-      placeholder: (context, url) => const SizedBox(height: 140, width: 300),
-      errorWidget: (context, url, error) =>
-          _buildTitleFallback(title, isDesktop: isDesktop),
+      placeholderBuilder: (context) => SizedBox(
+        height: logoHeight,
+        width: logoWidth,
+      ),
+      errorBuilder: (context, error, stackTrace) =>
+          _buildTitleFallback(context, title, isDesktop: isDesktop),
     );
   }
 
-  Widget _buildTitleFallback(String title, {bool isDesktop = false}) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: LayoutConstants.spacingXs),
-      child: Text(
-        title.toUpperCase(),
-        textAlign: isDesktop ? TextAlign.left : TextAlign.center,
-        maxLines: isDesktop ? 2 : 3,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 40,
-          fontFamily: 'RobotoCondensed',
-          fontWeight: FontWeight.w900,
-          letterSpacing: 1.0,
-          shadows: [Shadow(color: Colors.black, blurRadius: 10)],
-        ),
+  return CachedNetworkImage(
+    imageUrl: logoUrl,
+    height: logoHeight,
+    width: logoWidth,
+    fit: BoxFit.contain,
+    alignment: Alignment.bottomCenter,
+    placeholder: (context, url) => SizedBox(
+      height: logoHeight,
+      width: logoWidth,
+    ),
+    errorWidget: (context, url, error) =>
+        _buildTitleFallback(context, title, isDesktop: isDesktop),
+  );
+}
+
+Widget _buildTitleFallback(
+  BuildContext context,
+  String title, {
+  bool isDesktop = false,
+}) {
+  final screenWidth = MediaQuery.sizeOf(context).width;
+
+  final titleFontSize = screenWidth < 600
+      ? 28.0
+      : screenWidth < 1024
+          ? 32.0
+          : screenWidth < 2048
+              ? 40.0
+              : screenWidth < 3000
+                  ? 48.0
+                  : 56.0;
+
+  return Padding(
+    padding: const EdgeInsets.only(bottom: LayoutConstants.spacingXs),
+    child: Text(
+      title.toUpperCase(),
+      textAlign: isDesktop ? TextAlign.left : TextAlign.center,
+      maxLines: isDesktop ? 2 : 3,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: titleFontSize,
+        fontFamily: 'RobotoCondensed',
+        fontWeight: FontWeight.w900,
+        letterSpacing: 1.0,
+        shadows: const [
+          Shadow(color: Colors.black, blurRadius: 10),
+        ],
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildMiniBadge(
     BuildContext context,
