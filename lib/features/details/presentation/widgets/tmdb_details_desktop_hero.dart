@@ -94,10 +94,12 @@ class TmdbDetailsDesktopHero extends ConsumerWidget {
               alignment: Alignment.centerRight,
               // Bound decoded bitmap; H29 makes desktop/TV fetch `original`
               // backdrops which can be 3840 px wide.
-              memCacheWidth:
-                  (MediaQuery.sizeOf(context).width *
-                          MediaQuery.devicePixelRatioOf(context))
-                      .round(),
+              memCacheWidth: ImageUtils.coverDecodeWidth(
+  context,
+  width: MediaQuery.sizeOf(context).width,
+  height: MediaQuery.sizeOf(context).height,
+  sourceAspectRatio: ImageUtils.backdropAspectRatio,
+),
               errorWidget: (_, _, _) =>
                   ThumbnailErrorPlaceholder(label: title, isBackdrop: true),
             ),
@@ -143,26 +145,45 @@ class TmdbDetailsDesktopHero extends ConsumerWidget {
         ),
         Positioned.fill(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 60, vertical: 60),
+            padding: EdgeInsets.symmetric(
+  horizontal: MediaQuery.sizeOf(context).width < 1200
+      ? 32
+      : MediaQuery.sizeOf(context).width < 2000
+          ? 60
+          : 80,
+  vertical: MediaQuery.sizeOf(context).height < 800 ? 32 : 60,
+),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  width: MediaQuery.sizeOf(context).width * 0.6,
+                  width: MediaQuery.sizeOf(context).width < 1200
+    ? MediaQuery.sizeOf(context).width * 0.75
+    : MediaQuery.sizeOf(context).width < 2000
+        ? MediaQuery.sizeOf(context).width * 0.6
+        : 1100,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (logoUrl != null)
                         CachedNetworkImage(
                           imageUrl: logoUrl,
-                          height: 200,
+                          heighheight: MediaQuery.sizeOf(context).width < 1200
+    ? 120
+    : MediaQuery.sizeOf(context).width < 2000
+        ? 160
+        : 200,t: 200,
                           alignment: Alignment.centerLeft,
                           fit: BoxFit.contain,
                           placeholder: (_, _) => Text(
                             title,
                             style: TextStyle(
                               color: textColor,
-                              fontSize: 56,
+                              fontSize: MediaQuery.sizeOf(context).width < 1200
+    ? 36
+    : MediaQuery.sizeOf(context).width < 2000
+        ? 48
+        : 56,
                               fontWeight: FontWeight.bold,
                               height: 1.1,
                             ),
@@ -173,7 +194,11 @@ class TmdbDetailsDesktopHero extends ConsumerWidget {
                           title,
                           style: TextStyle(
                             color: textColor,
-                            fontSize: 56,
+                            fontSize: MediaQuery.sizeOf(context).width < 1200
+    ? 36
+    : MediaQuery.sizeOf(context).width < 2000
+        ? 48
+        : 56,
                             fontWeight: FontWeight.bold,
                             height: 1.1,
                           ),
@@ -197,7 +222,11 @@ class TmdbDetailsDesktopHero extends ConsumerWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Container(
-                                  width: 400,
+                                  width:width: MediaQuery.sizeOf(context).width < 1200
+    ? 280
+    : MediaQuery.sizeOf(context).width < 2000
+        ? 400
+        : 500, 400,
                                   height: 6,
                                   clipBehavior: Clip.antiAlias,
                                   decoration: BoxDecoration(
