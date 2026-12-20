@@ -220,10 +220,12 @@ class _ExploreCarouselState extends ConsumerState<ExploreCarousel>
 final isDesktop =
     size.width >= LayoutConstants.exploreCarouselDesktopBreakpoint;
 
-final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60)).clamp(
-  isDesktop ? 420.0 : 320.0,
-  isDesktop ? 760.0 : 620.0,
-);
+final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60))
+    .clamp(
+      isDesktop ? 420.0 : 320.0,
+      isDesktop ? 760.0 : 620.0,
+    )
+    .toDouble();
 
     return VisibilityDetector(
       key: const Key('explore-carousel-visibility'),
