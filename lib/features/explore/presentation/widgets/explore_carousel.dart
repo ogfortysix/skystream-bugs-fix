@@ -222,13 +222,15 @@ if (controller != null && controller.hasClients) {
 final isDesktop =
     size.width >= LayoutConstants.exploreCarouselDesktopBreakpoint;
 
-final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60))
+final isTablet = size.width >= 600 && !isDesktop;
+
+final heroHeight = (size.height *
+        (isDesktop ? 0.50 : isTablet ? 0.55 : 0.60))
     .clamp(
-      isDesktop ? 420.0 : 320.0,
-      isDesktop ? 760.0 : 620.0,
+      isDesktop ? 420.0 : isTablet ? 360.0 : 320.0,
+      isDesktop ? 900.0 : isTablet ? 680.0 : 620.0,
     )
     .toDouble();
-
     return VisibilityDetector(
       key: const Key('explore-carousel-visibility'),
       // Visibility is still tracked — but only to gate the 5s auto-advance
@@ -419,7 +421,7 @@ final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60))
         // Progress bar indicators
         if (widget.movies.length > 1)
           Positioned(
-            bottom: 20,
+            bottom: height < 400 ? 12 : height < 600 ? 16 : 20,
             left: 0,
             right: 0,
             child: RepaintBoundary(child: _buildProgressIndicators()),
