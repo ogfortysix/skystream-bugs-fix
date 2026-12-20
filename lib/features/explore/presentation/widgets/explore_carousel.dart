@@ -216,12 +216,14 @@ class _ExploreCarouselState extends ConsumerState<ExploreCarousel>
     if (widget.movies.isEmpty) return const SizedBox.shrink();
 
     final size = MediaQuery.sizeOf(context);
-    final heroHeight = size.height * 0.60;
-    // The wide hero layout is a size decision. A television reports 960 dp,
-    // which is already past this 900 dp breakpoint, so the device clause that
-    // used to be OR-ed in here could never change the answer for one.
-    final isDesktop =
-        size.width > LayoutConstants.exploreCarouselDesktopBreakpoint;
+
+final isDesktop =
+    size.width >= LayoutConstants.exploreCarouselDesktopBreakpoint;
+
+final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60)).clamp(
+  isDesktop ? 420.0 : 320.0,
+  isDesktop ? 760.0 : 620.0,
+);
 
     return VisibilityDetector(
       key: const Key('explore-carousel-visibility'),
