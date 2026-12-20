@@ -103,9 +103,9 @@ We use `flutter_lints` and some additional rules to ensure code quality. Before 
 
 If you find a bug or have a feature request, please use our community channels:
 
--   **GitHub Issues**: [Open an issue here](https://github.com/akashdh11/skystream/issues). This is our primary tracker for bugs and technical tasks.
--   **Discord server**: Join the discussion on [Discord](https://discord.gg/73XGA8Mxn9).
--   **Telegram Channel**: Stay updated via [Telegram](https://t.me/+Ez5Vsv2pUUFjZmNl).
+-   **GitHub Issues**: [Open an issue here]([CONTRIBUTING.md](https://github.com/ogfortysix/skystream-bugs-fix/issues)). This is our primary tracker for bugs and technical tasks.
+-   **Discord server**: Join the discussion on [Discord](https://discord.com/users/1411132383159128165).
+
 
 Please check for existing issues before creating a new one to avoid duplicates.
 
