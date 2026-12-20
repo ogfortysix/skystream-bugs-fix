@@ -156,9 +156,18 @@ class ViewAllController extends _$ViewAllController {
           );
           break;
         case ViewAllCategory.providerContent:
-          // Provider content is fully loaded at init — no pagination.
-          state = state.copyWith(hasMore: false, isLoading: false);
-          return;
+  final provider = ref.read(activeProviderProvider);
+
+  if (provider is! CloudStreamProvider || providerSection == null) {
+    state = state.copyWith(hasMore: false, isLoading: false);
+    return;
+  }
+
+  newItems = await provider.getHomeSectionPage(
+    providerSection,
+    page: nextPage,
+  );
+  break;
       }
 
       if (newItems.isEmpty) {
