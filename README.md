@@ -1,3 +1,5 @@
+## 🆕 What's New — CloudStream Improvements
+
 <p align="center">
   <img src="https://img.shields.io/badge/NEW-CloudStream_Pagination-1f6feb?style=for-the-badge&logo=icloud&logoColor=white" />
   <img src="https://img.shields.io/badge/INFINITE-SCROLLING-2ea44f?style=for-the-badge" />
