@@ -1,6 +1,8 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/domain/entity/multimedia_item.dart';
+import '../../../../core/extensions/extension_manager.dart';
+import '../../../../core/cloudstream/cloudstream_provider.dart';
 import '../../data/explore_tmdb_provider.dart';
 import '../../data/explore_language_provider.dart';
 import '../../data/explore_filter_provider.dart';
