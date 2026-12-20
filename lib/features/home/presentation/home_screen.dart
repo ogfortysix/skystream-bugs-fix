@@ -853,11 +853,21 @@ class _ProviderSelectorDialogState extends State<_ProviderSelectorDialog> {
     final providers = widget.providers;
     final activeProvider = widget.activeProvider;
 
-    return AlertDialog(
-      title: Text(l10n.selectProvider),
-      contentPadding: const EdgeInsets.fromLTRB(0, 20, 0, 0),
-      content: SizedBox(
-        width: 600,
+    final screenSize = MediaQuery.sizeOf(context);
+
+final dialogWidth = (screenSize.width * 0.75).clamp(
+  320.0,
+  900.0,
+);
+
+final dialogHeight = screenSize.height * 0.75;
+
+return AlertDialog(
+  title: Text(l10n.selectProvider),
+  contentPadding: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+  content: SizedBox(
+    width: dialogWidth,
+    height: dialogHeight,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
