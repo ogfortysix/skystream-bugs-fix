@@ -662,7 +662,13 @@ final contentBottom = screenWidth < 600
             bottom: -1,
             left: 0,
             right: 0,
-            height: 120,
+            height: MediaQuery.sizeOf(context).width < 600
+    ? 90
+    : MediaQuery.sizeOf(context).width < 1024
+        ? 100
+        : MediaQuery.sizeOf(context).width < 2048
+            ? 120
+            : 150,
             child: IgnorePointer(
               child: Container(
                 decoration: BoxDecoration(
@@ -748,10 +754,18 @@ final contentBottom = screenWidth < 600
           : CrossAxisAlignment.center,
       children: [
         if (logoUrl != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: LayoutConstants.spacingLg),
-            child: _buildLogo(logoUrl, title, isDesktop: isDesktop),
-          )
+  Padding(
+    padding: EdgeInsets.only(
+      bottom: MediaQuery.sizeOf(context).width < 600
+          ? 12
+          : MediaQuery.sizeOf(context).width < 1024
+              ? 16
+              : MediaQuery.sizeOf(context).width < 2048
+                  ? 24
+                  : 32,
+    ),
+    child: _buildLogo(logoUrl, title, isDesktop: isDesktop),
+  )
         else
           _buildTitleFallback(context, title, isDesktop: isDesktop),
         Wrap(
