@@ -557,7 +557,28 @@ final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60))
     required ThemeData theme,
   }) {
     final imageUrl = movie.backdropImageUrl;
-    final title = movie.title;
+final title = movie.title;
+final screenWidth = MediaQuery.sizeOf(context).width;
+
+final contentInset = screenWidth < 600
+    ? 16.0
+    : screenWidth < 1024
+        ? 24.0
+        : screenWidth < 2048
+            ? 32.0
+            : screenWidth < 3000
+                ? 48.0
+                : 64.0;
+
+final contentBottom = screenWidth < 600
+    ? 36.0
+    : screenWidth < 1024
+        ? 40.0
+        : screenWidth < 2048
+            ? 48.0
+            : screenWidth < 3000
+                ? 60.0
+                : 72.0;
 
     const bleed = 60.0;
 
@@ -659,10 +680,10 @@ final heroHeight = (size.height * (isDesktop ? 0.55 : 0.60))
           ),
 
           // 3. Content
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: 48,
+         Positioned(
+           left: contentInset,
+           right: contentInset,
+           bottom: contentBottom,
             child: Transform.translate(
               offset: Offset(0, contentOffset),
               child: opacity >= 0.999
