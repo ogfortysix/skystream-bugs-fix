@@ -186,9 +186,11 @@ class _ExploreCarouselState extends ConsumerState<ExploreCarousel>
     // negligible — Transform/RenderTransform reuses its RenderObject, the
     // CachedNetworkImage is cache-hit, and the whole carousel page is
     // wrapped in a RepaintBoundary so off-screen rebuilds don't ripple.
-    if (widget.scrollController!.hasClients) {
-      _scrollOffset.value = widget.scrollController!.offset;
-    }
+    final controller = widget.scrollController;
+
+if (controller != null && controller.hasClients) {
+  _scrollOffset.value = controller.offset;
+}
   }
 
   void _activateCurrent() {
