@@ -90,7 +90,7 @@ class _ViewAllScreenState extends ConsumerState<ViewAllScreen> {
       if (state.hasMore && !state.isLoading) {
         ref
             .read(viewAllControllerProvider(widget.category).notifier)
-            .fetchNextPage()
+            .fetchNextPage(providerSection: widget.providerSection)
             .then((_) {
               if (context.mounted) {
                 WidgetsBinding.instance.addPostFrameCallback(
@@ -113,7 +113,7 @@ class _ViewAllScreenState extends ConsumerState<ViewAllScreen> {
         _scrollController.position.maxScrollExtent - 200) {
       ref
           .read(viewAllControllerProvider(widget.category).notifier)
-          .fetchNextPage();
+          .fetchNextPage(providerSection: widget.providerSection);
     }
   }
 
