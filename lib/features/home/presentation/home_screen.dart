@@ -706,9 +706,8 @@ Widget _buildCarouselShimmer(BuildContext context) {
     ),
   );
 }
-  }
 
-  Widget _buildListShimmer(BuildContext context) {
+Widget _buildListShimmer(BuildContext context) {
   final screenWidth = MediaQuery.sizeOf(context).width;
   final isDesktop =
       screenWidth >= LayoutConstants.exploreCarouselDesktopBreakpoint;
