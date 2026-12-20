@@ -363,8 +363,26 @@ class _MovieSeasonsListState extends ConsumerState<MovieSeasonsList> {
             );
             if (episodes.isEmpty) return const SizedBox.shrink();
 
-            return SizedBox(
-              height: 240,
+            final screenWidth = MediaQuery.sizeOf(context).width;
+
+final cardWidth = screenWidth < 1200
+    ? 260.0
+    : screenWidth < 2000
+        ? 300.0
+        : screenWidth < 3000
+            ? 340.0
+            : 380.0;
+
+final cardHeight = screenWidth < 1200
+    ? 220.0
+    : screenWidth < 2000
+        ? 240.0
+        : screenWidth < 3000
+            ? 270.0
+            : 300.0;
+
+return SizedBox(
+  height: cardHeight,
               child: DesktopScrollWrapper(
                 controller: _scrollController,
                 child: ListView.separated(
@@ -404,7 +422,7 @@ class _MovieSeasonsListState extends ConsumerState<MovieSeasonsList> {
                       },
                       borderRadius: BorderRadius.circular(8),
                       child: Container(
-                        width: 300,
+                        width: cardWidth,
                         decoration: BoxDecoration(
                           color: Theme.of(context)
                               .colorScheme
