@@ -1,8 +1,9 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 import '../../core/utils/image_utils.dart';
-import '../../core/utils/responsive_breakpoints.dart';
 import '../../features/settings/presentation/general_settings_provider.dart';
 import 'cards_wrapper.dart';
 import 'shimmer_placeholder.dart';
@@ -28,34 +29,52 @@ class MultimediaCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isDesktop = context.isDesktop;
-    final cardWidth = isDesktop
-        ? (isPortrait ? 200.0 : 300.0)
-        : (isPortrait ? 130.0 : 200.0);
+    final screenWidth = MediaQuery.sizeOf(context).width;
+
+    double portraitCardWidth;
+
+    if (screenWidth < 600) {
+      portraitCardWidth = 130;
+    } else if (screenWidth < 1024) {
+      portraitCardWidth = 160;
+    } else if (screenWidth < 2048) {
+      portraitCardWidth = 200;
+    } else if (screenWidth < 3000) {
+      portraitCardWidth = 220;
+    } else {
+      portraitCardWidth = 260;
+    }
+
+    final cardWidth = isPortrait
+        ? portraitCardWidth
+        : portraitCardWidth * 1.5;
 
     final titlePosition = ref.watch(
       generalSettingsProvider.select((s) => s.titlePosition),
     );
+
     final isInside = titlePosition == 'inside';
 
-    // LayoutBuilder, and above the Hero rather than inside it.
-    //
-    // Above the Hero because a hero flight animates its child's box from card
-    // size to full-screen size; a LayoutBuilder inside would recompute the
-    // decode bound on every frame of the flight, and every distinct
-    // memCacheWidth is a distinct image-cache key, so the flight would decode
-    // the poster afresh frame after frame.
-    //
-    // LayoutBuilder because `cardWidth` is only a request: a grid cell or a
-    // rail with an itemExtent hands this card TIGHT constraints, the SizedBox
-    // below is overridden, and the card is then painted at a width nobody
-    // passed in. Bounding the decode to the width we were actually given is
-    // the whole point, so it has to come from the constraints.
+    final double titleFontSize;
+
+    if (screenWidth < 600) {
+      titleFontSize = 14;
+    } else if (screenWidth < 1024) {
+      titleFontSize = 16;
+    } else if (screenWidth < 2048) {
+      titleFontSize = 20;
+    } else if (screenWidth < 3000) {
+      titleFontSize = 22;
+    } else {
+      titleFontSize = 24;
+    }
+
     final imageWidget = LayoutBuilder(
       builder: (context, constraints) {
         final boxWidth = constraints.maxWidth.isFinite
             ? constraints.maxWidth
             : cardWidth;
+
         return Hero(
           tag: heroTag,
           child: ClipRRect(
@@ -64,10 +83,6 @@ class MultimediaCard extends ConsumerWidget {
               imageUrl: imageUrl ?? '',
               fit: BoxFit.cover,
               width: double.infinity,
-              // Without this the source decodes whole: a `w780` TV/desktop
-              // poster is 780x1170 = 3.65 MB of bitmap for a card painted
-              // 400 px wide, and a plugin that serves a 2000x3000 poster is
-              // 24 MB — half the 50 MB image cache for one card.
               memCacheWidth: ImageUtils.coverDecodeWidth(
                 context,
                 width: boxWidth,
@@ -78,7 +93,8 @@ class MultimediaCard extends ConsumerWidget {
               ),
               placeholder: (context, url) =>
                   ShimmerPlaceholder(borderRadius: 12),
-              errorWidget: (_, _, _) => ThumbnailErrorPlaceholder(label: title),
+              errorWidget: (_, _, _) =>
+                  ThumbnailErrorPlaceholder(label: title),
             ),
           ),
         );
@@ -89,7 +105,7 @@ class MultimediaCard extends ConsumerWidget {
       color: isInside
           ? Colors.white
           : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.8),
-      fontSize: isDesktop ? 22 : 14,
+      fontSize: titleFontSize,
       fontWeight: FontWeight.w500,
       shadows: isInside
           ? [
