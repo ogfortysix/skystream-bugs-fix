@@ -135,6 +135,29 @@ class CloudStreamProvider extends SkyStreamProvider {
     return home;
   }
 
+    /// Fetches another page of a specific CloudStream home section.
+  Future<List<MultimediaItem>> getHomeSectionPage(
+    String section, {
+    required int page,
+  }) async {
+    final result = await _call(
+      (e) => e.mainPage(
+        name,
+        page: page,
+        section: info.sections.isEmpty ? null : section,
+        plugin: _pluginPath,
+      ),
+      kind: 'mainPage',
+    );
+
+    return [
+      for (final sectionData in _list(result['sections']))
+        if (sectionData['error'] == null)
+          for (final item in _list(sectionData['items']))
+            _item(item, stampProvider: false),
+    ];
+  }
+ 
   @override
   Future<MultimediaItem> getDetails(String url) async {
     final result = await _call((e) => e.load(name, url, plugin: _pluginPath), kind: 'load');
