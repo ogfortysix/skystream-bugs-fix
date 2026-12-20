@@ -20,4 +20,19 @@ SkyStream now supports **automatic pagination for CloudStream home sections**.
 </p>
 
 ---
+## ⚠️ Important Notice & Copyright Disclaimer
 
+<p align="center">
+  <img src="https://img.shields.io/badge/CONTENT-EXTENSIONS_REQUIRED-e67e22?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/COPYRIGHT-RESPECT_PROTECTED_WORKS-dc3545?style=for-the-badge" />
+</p>
+
+**⚠️ Warning:** By default, this app doesn't provide any video sources. You must install extensions to add content-provider functionality to the app.
+
+### Copyright & DMCA Policy
+
+- **No Content Hosting:** SkyStream does not host, upload, store, or distribute movies, TV shows, or other copyrighted media.
+- **Third-Party Extensions:** Content sources are provided by third-party extensions that are independent of the SkyStream project.
+- **No Copyright Infringement:** We do not encourage, support, or condone copyright infringement. Users are responsible for ensuring that their use of extensions and content complies with applicable laws.
+- **Extension Responsibility:** Extension developers and repository maintainers are responsible for the content and services they provide.
+- **DMCA / Copyright Complaints:** Copyright owners or authorized representatives who believe that their rights are being infringed through material directly controlled by this project can submit a properly documented DMCA or copyright complaint through [GitHub Issues](https://github.com/akashdh11/skystream/issues). Please include the relevant URLs, identification of the copyrighted work, proof of
