@@ -60,7 +60,7 @@ class ViewAllController extends _$ViewAllController {
   }
 }
 
-  Future<void> fetchNextPage() async {
+  Future<void> fetchNextPage({String? providerSection}) async {
     if (state.isLoading || !state.hasMore) return;
 
     state = state.copyWith(isLoading: true);
