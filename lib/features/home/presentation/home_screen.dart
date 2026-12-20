@@ -726,7 +726,12 @@ Widget _buildListShimmer(BuildContext context) {
     cardWidth = 260;
   }
 
-  final imageHeight = cardWidth / (2 / 3);
+  final isPortrait = ref.watch(
+  generalSettingsProvider.select((settings) => settings.isPortrait),
+);
+
+final imageHeight = cardWidth /
+    (isPortrait ? (2 / 3) : (16 / 9));
   final listHeight = imageHeight + 40.0;
 
   return Column(
@@ -860,8 +865,10 @@ final dialogWidth = (screenSize.width * 0.90).clamp(
   900.0,
 );
 
-final dialogHeight = screenSize.height * 0.75;
-
+final dialogHeight = (screenSize.height * 0.75).clamp(
+  300.0,
+  700.0,
+);
 return AlertDialog(
   title: Text(l10n.selectProvider),
   contentPadding: const EdgeInsets.fromLTRB(0, 20, 0, 0),
