@@ -709,66 +709,79 @@ Widget _buildCarouselShimmer(BuildContext context) {
   }
 
   Widget _buildListShimmer(BuildContext context) {
-    final isDesktop = context.isDesktop;
-    final cardWidth = isDesktop ? 200.0 : 130.0;
-    final imageHeight = cardWidth / (2 / 3);
-    final listHeight = imageHeight + 40.0;
+  final screenWidth = MediaQuery.sizeOf(context).width;
+  final isDesktop =
+      screenWidth >= LayoutConstants.exploreCarouselDesktopBreakpoint;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Title Placeholder
-        Padding(
-          padding: EdgeInsets.fromLTRB(
-            isDesktop
-                ? LayoutConstants.dashboardContentPadding
-                : LayoutConstants.spacingMd,
-            LayoutConstants.spacingLg,
-            isDesktop
-                ? LayoutConstants.dashboardContentPadding
-                : LayoutConstants.spacingMd,
-            LayoutConstants.spacingSm,
-          ),
-          child: ShimmerPlaceholder.rectangular(
-            width: 150,
-            height: 24,
-            borderRadius: 4,
-          ),
-        ),
-        const SizedBox(height: LayoutConstants.spacingMd),
-        // List Placeholder
-        SizedBox(
-          height: listHeight,
-          child: ListView.separated(
-            padding: EdgeInsets.symmetric(
-              horizontal: isDesktop
-                  ? LayoutConstants.dashboardContentPadding
-                  : LayoutConstants.spacingMd,
-            ),
-            scrollDirection: Axis.horizontal,
-            itemCount: 10,
-            separatorBuilder: (_, _) => SizedBox(
-              width: isDesktop
-                  ? LayoutConstants.spacingLg
-                  : LayoutConstants.spacingSm,
-            ),
-            itemBuilder: (context, index) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ShimmerPlaceholder.rectangular(
-                    width: cardWidth,
-                    height: imageHeight,
-                    borderRadius: 12,
-                  ),
-                ],
-              );
-            },
-          ),
-        ),
-      ],
-    );
+  final double cardWidth;
+
+  if (screenWidth < 600) {
+    cardWidth = 130;
+  } else if (screenWidth < 1024) {
+    cardWidth = 160;
+  } else if (screenWidth < 2048) {
+    cardWidth = 200;
+  } else if (screenWidth < 3000) {
+    cardWidth = 220;
+  } else {
+    cardWidth = 260;
   }
+
+  final imageHeight = cardWidth / (2 / 3);
+  final listHeight = imageHeight + 40.0;
+
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Padding(
+        padding: EdgeInsets.fromLTRB(
+          isDesktop
+              ? LayoutConstants.dashboardContentPadding
+              : LayoutConstants.spacingMd,
+          LayoutConstants.spacingLg,
+          isDesktop
+              ? LayoutConstants.dashboardContentPadding
+              : LayoutConstants.spacingMd,
+          LayoutConstants.spacingSm,
+        ),
+        child: ShimmerPlaceholder.rectangular(
+          width: 150,
+          height: 24,
+          borderRadius: 4,
+        ),
+      ),
+      const SizedBox(height: LayoutConstants.spacingMd),
+      SizedBox(
+        height: listHeight,
+        child: ListView.separated(
+          padding: EdgeInsets.symmetric(
+            horizontal: isDesktop
+                ? LayoutConstants.dashboardContentPadding
+                : LayoutConstants.spacingMd,
+          ),
+          scrollDirection: Axis.horizontal,
+          itemCount: 10,
+          separatorBuilder: (_, _) => SizedBox(
+            width: isDesktop
+                ? LayoutConstants.spacingLg
+                : LayoutConstants.spacingSm,
+          ),
+          itemBuilder: (context, index) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ShimmerPlaceholder.rectangular(
+                  width: cardWidth,
+                  height: imageHeight,
+                  borderRadius: 12,
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    ],
+  );
 }
 
 /// Opens the provider picker. Public only so a widget test can drive the
