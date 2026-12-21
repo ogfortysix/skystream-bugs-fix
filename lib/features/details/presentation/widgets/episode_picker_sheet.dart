@@ -290,11 +290,11 @@ class _EpisodeItemCardState extends State<_EpisodeItemCard> {
                          ? CachedNetworkImage(
     imageUrl: widget.imageUrl!,
     memCacheWidth: ImageUtils.coverDecodeWidth(
-      context,
-      width: 120,
-      height: 68,
-      sourceAspectRatio: ImageUtils.backdropAspectRatio,
-    ),
+  context,
+  width: thumbnailWidth,
+  height: thumbnailHeight,
+  sourceAspectRatio: ImageUtils.backdropAspectRatio,
+),
     fit: BoxFit.cover,
                               placeholder: (_, _) =>
                                   ColoredBox(color: glass.imageFill),
