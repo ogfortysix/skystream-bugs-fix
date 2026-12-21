@@ -30,19 +30,20 @@ class TmdbDetailsStatsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+         Text(
           isMovie
               ? AppLocalizations.of(context)!.movieDetails
               : AppLocalizations.of(context)!.showDetails,
-         style: TextStyle(
-  color: textColor,
-  fontSize: MediaQuery.sizeOf(context).width < 400
-      ? 20
-      : MediaQuery.sizeOf(context).width < 600
-          ? 22
-          : 24,
-  fontWeight: FontWeight.bold,
-),
+          style: TextStyle(
+            color: textColor,
+            fontSize: MediaQuery.sizeOf(context).width < 400
+                ? 20
+                : MediaQuery.sizeOf(context).width < 600
+                    ? 22
+                    : 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         SizedBox(
   height: MediaQuery.sizeOf(context).width < 400
       ? 16
@@ -61,16 +62,16 @@ class TmdbDetailsStatsSection extends StatelessWidget {
 ),
         ],
         Wrap(
-spacing: MediaQuery.sizeOf(context).width < 400
-    ? 16
-    : MediaQuery.sizeOf(context).width < 600
-        ? 24
-        : 40,
-runSpacing: MediaQuery.sizeOf(context).width < 400
-    ? 16
-    : MediaQuery.sizeOf(context).width < 600
-        ? 20
-        : 24,
+          spacing: MediaQuery.sizeOf(context).width < 400
+              ? 16
+              : MediaQuery.sizeOf(context).width < 600
+                  ? 24
+                  : 40,
+          runSpacing: MediaQuery.sizeOf(context).width < 400
+              ? 16
+              : MediaQuery.sizeOf(context).width < 600
+                  ? 20
+                  : 24,
           children: [
             _DetailItem(AppLocalizations.of(context)!.status, status),
             _DetailItem(
