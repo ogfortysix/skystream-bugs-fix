@@ -665,9 +665,11 @@ class _DetailsEpisodeFilterBarState
     final int batchCount = (filteredEpisodes.length / widget.batchSize).ceil();
 
     return SizedBox(
-      height: 40,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+  height: 40,
+  child: SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (isMixed) ...[
