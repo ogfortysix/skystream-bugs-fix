@@ -148,11 +148,7 @@ class _DetailItem extends StatelessWidget {
           value,
           style: TextStyle(
             color: textColor,
-            fontSize: MediaQuery.sizeOf(context).width < 400
-    ? 13
-    : MediaQuery.sizeOf(context).width < 600
-        ? 14
-        : 14,
+            fontSize: MediaQuery.sizeOf(context).width < 400 ? 13 : 14,
             fontWeight: FontWeight.bold,
             fontStyle: italic ? FontStyle.italic : FontStyle.normal,
           ),
