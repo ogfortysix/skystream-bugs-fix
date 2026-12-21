@@ -77,6 +77,15 @@ class EpisodePickerSheet extends ConsumerWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final glass = GlassPalette.of(context);
+    final screenWidth = MediaQuery.sizeOf(context).width;
+
+final thumbnailWidth = screenWidth < 400
+    ? 88.0
+    : screenWidth < 600
+        ? 100.0
+        : 120.0;
+
+final thumbnailHeight = thumbnailWidth * 9 / 16;
     final provider = tmdbDetailsControllerProvider(movieId, source: source);
     final state = ref.watch(provider);
     final numbers = _seasonNumbers;
