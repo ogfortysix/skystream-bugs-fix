@@ -36,22 +36,42 @@ class TmdbDetailsStatsSection extends StatelessWidget {
               : AppLocalizations.of(context)!.showDetails,
           style: TextStyle(
             color: textColor,
-            fontSize: 24,
+            fontSize: fontSize: MediaQuery.sizeOf(context).width < 400
+    ? 20
+    : MediaQuery.sizeOf(context).width < 600
+        ? 22
+        : 24,24,
             fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBoxSizedBox(
+  height: MediaQuery.sizeOf(context).width < 400
+      ? 16
+      : MediaQuery.sizeOf(context).width < 600
+          ? 20
+          : 24,
+),(height: 24),
         if (tagline.isNotEmpty) ...[
           _DetailItem(
             AppLocalizations.of(context)!.tagline,
             "\"$tagline\"",
             italic: true,
           ),
-          const SizedBox(height: 16),
+          const SizedSizedBox(
+  height: MediaQuery.sizeOf(context).width < 400 ? 12 : 16,
+),Box(height: 16),
         ],
         Wrap(
-          spacing: 40,
-          runSpacing: 24,
+spacing: MediaQuery.sizeOf(context).width < 400
+    ? 16
+    : MediaQuery.sizeOf(context).width < 600
+        ? 24
+        : 40,
+runSpacing: MediaQuery.sizeOf(context).width < 400
+    ? 16
+    : MediaQuery.sizeOf(context).width < 600
+        ? 20
+        : 24,
           children: [
             _DetailItem(AppLocalizations.of(context)!.status, status),
             _DetailItem(
@@ -119,7 +139,7 @@ class _DetailItem extends StatelessWidget {
           label,
           style: TextStyle(
             color: textSecondary,
-            fontSize: 12,
+            fontSize: MediaQuery.sizeOf(context).width < 400 ? 11 : 12,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -128,7 +148,11 @@ class _DetailItem extends StatelessWidget {
           value,
           style: TextStyle(
             color: textColor,
-            fontSize: 14,
+            fontSize: MediaQuery.sizeOf(context).width < 400
+    ? 13
+    : MediaQuery.sizeOf(context).width < 600
+        ? 14
+        : 14,
             fontWeight: FontWeight.bold,
             fontStyle: italic ? FontStyle.italic : FontStyle.normal,
           ),
