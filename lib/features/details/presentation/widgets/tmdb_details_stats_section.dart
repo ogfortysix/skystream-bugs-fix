@@ -43,7 +43,6 @@ class TmdbDetailsStatsSection extends StatelessWidget {
           : 24,
   fontWeight: FontWeight.bold,
 ),
-        ),
         SizedBox(
   height: MediaQuery.sizeOf(context).width < 400
       ? 16
@@ -57,9 +56,9 @@ class TmdbDetailsStatsSection extends StatelessWidget {
             "\"$tagline\"",
             italic: true,
           ),
-          const SizedSizedBox(
+          SizedBox(
   height: MediaQuery.sizeOf(context).width < 400 ? 12 : 16,
-),Box(height: 16),
+),
         ],
         Wrap(
 spacing: MediaQuery.sizeOf(context).width < 400
