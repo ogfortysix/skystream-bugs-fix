@@ -44,13 +44,13 @@ class TmdbDetailsStatsSection extends StatelessWidget {
   fontWeight: FontWeight.bold,
 ),
         ),
-        const SizedBoxSizedBox(
+        SizedBox(
   height: MediaQuery.sizeOf(context).width < 400
       ? 16
       : MediaQuery.sizeOf(context).width < 600
           ? 20
           : 24,
-),(height: 24),
+),
         if (tagline.isNotEmpty) ...[
           _DetailItem(
             AppLocalizations.of(context)!.tagline,
