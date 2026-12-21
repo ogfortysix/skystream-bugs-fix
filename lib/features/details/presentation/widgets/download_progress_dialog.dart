@@ -89,36 +89,45 @@ class DownloadProgressDialog extends ConsumerWidget {
               ),
               const SizedBox(height: 8),
               Row(
-                children: [
-                  Icon(
-                    Icons.data_usage_rounded,
-                    size: 16,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    "${data.downloadedSizeString} / ${data.totalSizeString}",
-                  ),
-                ],
-              ),
+  children: [
+    Icon(
+      Icons.data_usage_rounded,
+      size: 16,
+      color: Theme.of(context).colorScheme.primary,
+    ),
+    const SizedBox(width: 4),
+    Expanded(
+      child: Text(
+        '${data.downloadedSizeString} / ${data.totalSizeString}',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+    ),
+  ],
+),
               const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _buildInfoItem(
-                    context,
-                    Icons.speed_rounded,
-                    l10n.speed,
-                    data.speedString,
-                  ),
-                  _buildInfoItem(
-                    context,
-                    Icons.timer_outlined,
-                    l10n.remaining,
-                    data.timeRemainingString,
-                  ),
-                ],
-              ),
+             Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  children: [
+    Expanded(
+      child: _buildInfoItem(
+        context,
+        Icons.speed_rounded,
+        l10n.speed,
+        data.speedString,
+      ),
+    ),
+    const SizedBox(width: 12),
+    Expanded(
+      child: _buildInfoItem(
+        context,
+        Icons.timer_outlined,
+        l10n.remaining,
+        data.timeRemainingString,
+      ),
+    ),
+  ],
+),
               const SizedBox(height: 24),
              Wrap(
   alignment: WrapAlignment.center,
