@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:skystream/core/cloudstream/cloudstream_provider.dart';
 import 'package:skystream/core/domain/entity/multimedia_item.dart';
 import 'package:skystream/core/utils/image_fallbacks.dart';
+import 'package:skystream/core/utils/image_utils.dart';
 import 'package:skystream/shared/widgets/cards_wrapper.dart';
 import 'package:skystream/shared/widgets/shimmer_placeholder.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -438,21 +439,34 @@ class CastCarousel extends StatelessWidget {
                 width: 80,
                 child: Column(
                   children: [
-                    CircleAvatar(
-                      radius: 35,
-                      backgroundImage: actor.image != null
-                          ? CachedNetworkImageProvider(actor.image!)
-                          : null,
-                      // A photo that fails to load leaves the plain circle,
-                      // with no image error in the log (and none failing a
-                      // widget test, where no image ever loads).
-                      onBackgroundImageError: actor.image != null
-                          ? (_, _) {}
-                          : null,
-                      child: actor.image == null
-                          ? const Icon(Icons.person)
-                          : null,
-                    ),
+                    SizedBox(
+  width: 70,
+  height: 70,
+  child: ClipOval(
+    child: actor.image != null
+        ? CachedNetworkImage(
+            imageUrl: actor.image!,
+            width: 70,
+            height: 70,
+            fit: BoxFit.cover,
+            memCacheWidth:
+                (70 * MediaQuery.devicePixelRatioOf(context)).round(),
+            placeholder: (_, _) => ColoredBox(
+              color: theme.colorScheme.surfaceContainerHighest,
+            ),
+            errorWidget: (_, _, _) => ColoredBox(
+              color: theme.colorScheme.surfaceContainerHighest,
+              child: const Center(
+                child: Icon(Icons.person),
+              ),
+            ),
+          )
+        : const CircleAvatar(
+            radius: 35,
+            child: Icon(Icons.person),
+          ),
+  ),
+),
                     const SizedBox(height: 8),
                     Text(
                       actor.name,
@@ -549,12 +563,18 @@ class TrailersSection extends StatelessWidget {
                     fit: StackFit.expand,
                     children: [
                       CachedNetworkImage(
-                        imageUrl:
-                            "https://img.youtube.com/vi/${_extractYoutubeId(trailer.url)}/mqdefault.jpg",
-                        fit: BoxFit.cover,
-                        errorWidget: (_, _, _) =>
-                            const Center(child: Icon(Icons.movie_rounded)),
-                      ),
+  imageUrl:
+      "https://img.youtube.com/vi/${_extractYoutubeId(trailer.url)}/mqdefault.jpg",
+  fit: BoxFit.cover,
+  memCacheWidth: ImageUtils.coverDecodeWidth(
+    context,
+    width: 240,
+    height: 160,
+    sourceAspectRatio: ImageUtils.backdropAspectRatio,
+  ),
+  errorWidget: (_, _, _) =>
+      const Center(child: Icon(Icons.movie_rounded)),
+),
                       Container(
                         color: Colors.black26,
                         child: const Center(
@@ -653,21 +673,32 @@ class RecommendationsCarousel extends StatelessWidget {
                       Expanded(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: CachedNetworkImage(
-                            imageUrl:
-                                AppImageFallbacks.poster(
-                                  item.posterUrl,
-                                  label: item.title,
-                                ) ??
-                                '',
-                            httpHeaders: artworkHeaders(item),
-                            fit: BoxFit.cover,
-                            width: cardWidth,
-                            errorWidget: (_, _, _) =>
-                                ThumbnailErrorPlaceholder(label: item.title),
-                          ),
-                        ),
-                      ),
+                         child: LayoutBuilder(
+  builder: (context, constraints) {
+    return CachedNetworkImage(
+      imageUrl:
+          AppImageFallbacks.poster(
+            item.posterUrl,
+            label: item.title,
+          ) ??
+          '',
+      httpHeaders: artworkHeaders(item),
+      fit: BoxFit.cover,
+      width: constraints.maxWidth,
+      height: constraints.maxHeight,
+      memCacheWidth: ImageUtils.coverDecodeWidth(
+        context,
+        width: constraints.maxWidth,
+        height: constraints.maxHeight,
+        sourceAspectRatio: ImageUtils.posterAspectRatio,
+      ),
+      errorWidget: (_, _, _) =>
+                ThumbnailErrorPlaceholder(label: item.title),
+        );
+      },
+    ),
+  ),
+),
                       const SizedBox(height: 6),
                       Text(
                         item.title,
