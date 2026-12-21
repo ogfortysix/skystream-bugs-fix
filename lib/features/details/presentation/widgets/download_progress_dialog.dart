@@ -42,7 +42,8 @@ class DownloadProgressDialog extends ConsumerWidget {
           ? 560
           : 600,
 ),
-        child: Padding(
+        child: SingleChildScrollView(
+  child: Padding(
           padding: EdgeInsets.all(
   MediaQuery.sizeOf(context).width < 600
       ? 16.0
@@ -167,13 +168,14 @@ class DownloadProgressDialog extends ConsumerWidget {
       child: Text(l10n.close),
     ),
   ],
-),
+), 
             ],
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildInfoItem(
     BuildContext context,
