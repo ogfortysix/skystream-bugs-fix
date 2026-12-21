@@ -811,7 +811,9 @@ return SizedBox(
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
-                                      const SizedBox(width: 12),
+                                      SizedBox(
+  width: MediaQuery.sizeOf(context).width < 400 ? 8 : 12,
+),
                                       if (runtime > 0)
                                         Text(
                                           runtimeText,
