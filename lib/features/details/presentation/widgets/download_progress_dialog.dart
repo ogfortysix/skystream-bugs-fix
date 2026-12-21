@@ -198,10 +198,12 @@ class DownloadProgressDialog extends ConsumerWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          value,
-          style: Theme.of(context).textTheme.bodyLarge
-              ?.copyWith(fontWeight: FontWeight.w600),
-        ),
+  value,
+  maxLines: 1,
+  overflow: TextOverflow.ellipsis,
+  style: Theme.of(context).textTheme.bodyLarge
+      ?.copyWith(fontWeight: FontWeight.w600),
+),
       ],
     );
   }
