@@ -340,59 +340,61 @@ final thumbnailHeight = thumbnailWidth * 9 / 16;
                           ),
                         ),
                         const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 1.5,
-                              ),
-                              decoration: BoxDecoration(
-                                color: cs.primary.withValues(alpha: 0.18),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Text(
-                                'E${widget.number}',
-                                style: TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w800,
-                                  color: cs.primary,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            if (widget.voteAverage > 0) ...[
-                              Icon(
-                                Icons.star_rounded,
-                                size: 13,
-                                // Same colour as the number beside it: the
-                                // star is a label for that value, not a second
-                                // thing to look at.
-                                color: cs.onSurfaceVariant,
-                              ),
-                              const SizedBox(width: 3),
-                              Text(
-                                widget.voteAverage.toStringAsFixed(1),
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: cs.onSurfaceVariant,
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                            ],
-                            if (widget.runtimeText.isNotEmpty &&
-                                widget.runtimeText != '0m')
-                              Text(
-                                widget.runtimeText,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: cs.onSurfaceVariant,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                          ],
-                        ),
+                   Wrap(
+  spacing: 8,
+  runSpacing: 4,
+  crossAxisAlignment: WrapCrossAlignment.center,
+  children: [
+    Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 6,
+        vertical: 1.5,
+      ),
+      decoration: BoxDecoration(
+        color: cs.primary.withValues(alpha: 0.18),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        'E${widget.number}',
+        style: TextStyle(
+          fontSize: 10.5,
+          fontWeight: FontWeight.w800,
+          color: cs.primary,
+        ),
+      ),
+    ),
+    if (widget.voteAverage > 0)
+      Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.star_rounded,
+            size: 13,
+            color: cs.onSurfaceVariant,
+          ),
+          const SizedBox(width: 3),
+          Text(
+            widget.voteAverage.toStringAsFixed(1),
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: cs.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    if (widget.runtimeText.isNotEmpty &&
+        widget.runtimeText != '0m')
+      Text(
+        widget.runtimeText,
+        style: TextStyle(
+          fontSize: 11,
+          color: cs.onSurfaceVariant,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+  ],
+),
                         if (widget.overview.isNotEmpty) ...[
                           const SizedBox(height: 3),
                           Text(
