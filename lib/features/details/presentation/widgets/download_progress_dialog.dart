@@ -35,9 +35,21 @@ class DownloadProgressDialog extends ConsumerWidget {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 600),
+        constraints: BoxConstraints(
+  maxWidth: MediaQuery.sizeOf(context).width < 600
+      ? 500
+      : MediaQuery.sizeOf(context).width < 1024
+          ? 560
+          : 600,
+),
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: EdgeInsets.all(
+  MediaQuery.sizeOf(context).width < 600
+      ? 16.0
+      : MediaQuery.sizeOf(context).width < 1024
+          ? 20.0
+          : 24.0,
+),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,45 +120,45 @@ class DownloadProgressDialog extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (data.progress < 1.0) ...[
-                    TextButton(
-                      onPressed: () async {
-                        final service = ref.read(downloadServiceProvider);
-                        await service.cancelDownload(data.taskId, trackingUrl);
-                        if (context.mounted) Navigator.of(context).pop();
-                      },
-                      style: TextButton.styleFrom(
-                        foregroundColor: Theme.of(context).colorScheme.error,
-                      ),
-                      child: Text(l10n.cancel),
-                    ),
-                    const SizedBox(width: 8),
-                    TextButton(
-                      onPressed: () async {
-                        final service = ref.read(downloadServiceProvider);
-                        if (data.status == TaskStatus.paused) {
-                          await service.resumeDownload(data.taskId);
-                        } else {
-                          await service.pauseDownload(data.taskId);
-                        }
-                      },
-                      child: Text(
-                        data.status == TaskStatus.paused
-                            ? l10n.resume
-                            : l10n.pause,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                  TextButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: Text(l10n.close),
-                  ),
-                ],
-              ),
+             Wrap(
+  alignment: WrapAlignment.center,
+  spacing: 8,
+  runSpacing: 4,
+  children: [
+    if (data.progress < 1.0) ...[
+      TextButton(
+        onPressed: () async {
+          final service = ref.read(downloadServiceProvider);
+          await service.cancelDownload(data.taskId, trackingUrl);
+          if (context.mounted) Navigator.of(context).pop();
+        },
+        style: TextButton.styleFrom(
+          foregroundColor: Theme.of(context).colorScheme.error,
+        ),
+        child: Text(l10n.cancel),
+      ),
+      TextButton(
+        onPressed: () async {
+          final service = ref.read(downloadServiceProvider);
+          if (data.status == TaskStatus.paused) {
+            await service.resumeDownload(data.taskId);
+          } else {
+            await service.pauseDownload(data.taskId);
+          }
+        },
+        child: Text(
+          data.status == TaskStatus.paused
+              ? l10n.resume
+              : l10n.pause,
+        ),
+      ),
+    ],
+    TextButton(
+      onPressed: () => Navigator.of(context).pop(),
+      child: Text(l10n.close),
+    ),
+  ],
+),
             ],
           ),
         ),
