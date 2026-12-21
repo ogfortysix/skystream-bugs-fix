@@ -34,15 +34,15 @@ class TmdbDetailsStatsSection extends StatelessWidget {
           isMovie
               ? AppLocalizations.of(context)!.movieDetails
               : AppLocalizations.of(context)!.showDetails,
-          style: TextStyle(
-            color: textColor,
-            fontSize: fontSize: MediaQuery.sizeOf(context).width < 400
-    ? 20
-    : MediaQuery.sizeOf(context).width < 600
-        ? 22
-        : 24,24,
-            fontWeight: FontWeight.bold,
-          ),
+         style: TextStyle(
+  color: textColor,
+  fontSize: MediaQuery.sizeOf(context).width < 400
+      ? 20
+      : MediaQuery.sizeOf(context).width < 600
+          ? 22
+          : 24,
+  fontWeight: FontWeight.bold,
+),
         ),
         const SizedBoxSizedBox(
   height: MediaQuery.sizeOf(context).width < 400
