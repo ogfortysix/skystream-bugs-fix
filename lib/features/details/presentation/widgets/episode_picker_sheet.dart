@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/domain/entity/multimedia_item.dart';
 import '../../../../core/utils/image_fallbacks.dart';
+import '../../../../core/utils/image_utils.dart';
 import '../../../sources/presentation/plugin_sources_sheet.dart';
 import '../../../sources/presentation/source_sheet_widgets.dart';
 import '../tmdb_details_controller.dart';
@@ -277,9 +278,15 @@ class _EpisodeItemCardState extends State<_EpisodeItemCard> {
                       height: 68,
                       child:
                           widget.imageUrl != null && widget.imageUrl!.isNotEmpty
-                          ? CachedNetworkImage(
-                              imageUrl: widget.imageUrl!,
-                              fit: BoxFit.cover,
+                         ? CachedNetworkImage(
+    imageUrl: widget.imageUrl!,
+    memCacheWidth: ImageUtils.coverDecodeWidth(
+      context,
+      width: 120,
+      height: 68,
+      sourceAspectRatio: ImageUtils.backdropAspectRatio,
+    ),
+    fit: BoxFit.cover,
                               placeholder: (_, _) =>
                                   ColoredBox(color: glass.imageFill),
                               errorWidget: (_, _, _) => ColoredBox(
