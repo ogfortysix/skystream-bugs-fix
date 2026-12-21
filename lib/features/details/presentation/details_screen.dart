@@ -614,19 +614,24 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
                       borderRadius: BorderRadius.circular(12),
                       child: CachedNetworkImage(
                         imageUrl:
-                            AppImageFallbacks.poster(
-                              item.posterUrl,
-                              label: item.title,
-                            ) ??
-                            '',
-                        httpHeaders: artworkHeaders(item),
-                        width: 100,
-                        height: 150,
-                        fit: BoxFit.cover,
-                        errorWidget: (_, _, _) =>
-                            ThumbnailErrorPlaceholder(label: item.title),
-                      ),
-                    ),
+      AppImageFallbacks.poster(
+        item.posterUrl,
+        label: item.title,
+      ) ??
+      '',
+  httpHeaders: artworkHeaders(item),
+  width: 100,
+  height: 150,
+  fit: BoxFit.cover,
+  memCacheWidth: ImageUtils.coverDecodeWidth(
+    context,
+    width: 100,
+    height: 150,
+    sourceAspectRatio: ImageUtils.posterAspectRatio,
+  ),
+  errorWidget: (_, _, _) =>
+      ThumbnailErrorPlaceholder(label: item.title),
+),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
