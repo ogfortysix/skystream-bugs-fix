@@ -704,8 +704,8 @@ return SizedBox(
                               borderRadius: BorderRadius.circular(8),
                               child: CachedNetworkImage(
                                 imageUrl: imageUrl ?? '',
-                                width: 120,
-                                height: 68,
+                               width: MediaQuery.sizeOf(context).width < 400 ? 100 : 120,
+                               height: MediaQuery.sizeOf(context).width < 400 ? 56 : 68,
                                 // Skip memCacheWidth — source w500 already
                                 // matches 120 dp × ~3 DPR ~ 360 px target.
                                 fit: BoxFit.cover,
@@ -729,7 +729,11 @@ return SizedBox(
                                       color: Theme.of(context)
                                           .colorScheme
                                           .onSurface,
-                                      fontSize: 14,
+                                      fontSize: MediaQuery.sizeOf(context).width < 400
+                                          ? 13
+                                      : MediaQuery.sizeOf(context).width < 600
+                                          ? 14
+                                          : 16,
                                     ),
                                   ),
                                   const SizedBox(height: 4),
