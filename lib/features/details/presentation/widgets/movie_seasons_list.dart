@@ -212,18 +212,38 @@ class _MovieSeasonsListState extends ConsumerState<MovieSeasonsList> {
             AppLocalizations.of(context)!.seasons,
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurface,
-              fontSize: 20,
+              fontSize: MediaQuery.sizeOf(context).width < 400
+    ? 18
+    : MediaQuery.sizeOf(context).width < 600
+        ? 20
+        : 24,
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 16),
           SizedBox(
-            height: 180,
+  height: MediaQuery.sizeOf(context).width < 400
+      ? 12
+      : MediaQuery.sizeOf(context).width < 600
+          ? 16
+          : 20,
+),
+          SizedBox(
+            height: MediaQuery.sizeOf(context).width < 400
+                ? 160
+                : MediaQuery.sizeOf(context).width < 600
+                    ? 180
+                    : 200,
             child: ListView.separated(
               clipBehavior: Clip.none,
               scrollDirection: Axis.horizontal,
               itemCount: widget.seasons.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              separatorBuilder: (_, _) => SizedBox(
+  width: MediaQuery.sizeOf(context).width < 400
+      ? 8
+      : MediaQuery.sizeOf(context).width < 600
+          ? 12
+          : 16,
+),
               itemBuilder: (context, index) {
                 final season = widget.seasons[index];
                 final seasonNum = season.seasonNumber;
@@ -256,7 +276,11 @@ class _MovieSeasonsListState extends ConsumerState<MovieSeasonsList> {
                             .fetchEpisodes(seasonNum, source: widget.source);
                       },
                       child: Container(
-                        width: 120,
+                        width: MediaQuery.sizeOf(context).width < 400
+                            ? 110
+                            : MediaQuery.sizeOf(context).width < 600
+                                ? 120
+                                : 150,
                         decoration: BoxDecoration(
                           border: isSelected
                               ? Border.all(
@@ -289,39 +313,58 @@ class _MovieSeasonsListState extends ConsumerState<MovieSeasonsList> {
 ),
                               ),
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              season.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: widget.textColor,
-                                fontSize: 14,
-                                fontWeight: isSelected
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
-                              ),
-                            ),
-                            Text(
-                              AppLocalizations.of(context)!
-                                  .episodeCountOnly(season.episodeCount),
-                              style: TextStyle(
-                                color: widget.textColor?.withValues(alpha: 0.7),
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-          ),
-          const SizedBox(height: 24),
-          _buildMobileEpisodesList(context),
-          const SizedBox(height: 32),
+                           const SizedBox(height: 8),
+Padding(
+  padding: const EdgeInsets.symmetric(horizontal: 6),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        season.name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          color: widget.textColor,
+          fontSize: MediaQuery.sizeOf(context).width < 400
+              ? 12
+              : MediaQuery.sizeOf(context).width < 600
+                  ? 14
+                  : 16,
+          fontWeight:
+              isSelected ? FontWeight.bold : FontWeight.normal,
+        ),
+      ),
+      Text(
+        AppLocalizations.of(context)!
+            .episodeCountOnly(season.episodeCount),
+        style: TextStyle(
+          color: widget.textColor?.withValues(alpha: 0.7),
+          fontSize: MediaQuery.sizeOf(context).width < 400
+              ? 11
+              : MediaQuery.sizeOf(context).width < 600
+                  ? 12
+                  : 14,
+        ),
+      ),
+    ],
+  ),
+),
+                  
+         SizedBox(
+  height: MediaQuery.sizeOf(context).width < 400
+      ? 20
+      : MediaQuery.sizeOf(context).width < 600
+          ? 24
+          : 32,
+),
+_buildMobileEpisodesList(context),
+          SizedBox(
+  height: MediaQuery.sizeOf(context).width < 400
+      ? 24
+      : MediaQuery.sizeOf(context).width < 600
+          ? 32
+          : 40,
+),
         ],
       );
     }
@@ -586,8 +629,11 @@ return SizedBox(
                       AppLocalizations.of(context)!.episodes,
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onSurface,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+                        fontSize: MediaQuery.sizeOf(context).width < 400
+    ? 18
+    : MediaQuery.sizeOf(context).width < 600
+        ? 20
+        : 24,
                       ),
                     ),
                     if (batchCount > 1)
@@ -659,13 +705,25 @@ return SizedBox(
                       ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                SizedBox(
+  height: MediaQuery.sizeOf(context).width < 400
+      ? 8
+      : MediaQuery.sizeOf(context).width < 600
+          ? 12
+          : 16,
+),
                 ListView.separated(
                   padding: EdgeInsets.zero,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: displayedEpisodes.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  separatorBuilder: (_, _) => SizedBox(
+  height: MediaQuery.sizeOf(context).width < 400
+      ? 8
+      : MediaQuery.sizeOf(context).width < 600
+          ? 12
+          : 16,
+),
                   itemBuilder: (context, index) {
                     final ep = displayedEpisodes[index];
                     final imageUrl = AppImageFallbacks.tmdbStill(
@@ -717,7 +775,9 @@ return SizedBox(
                                     ),
                               ),
                             ),
-                            const SizedBox(width: 12),
+                            SizedBox(
+  width: MediaQuery.sizeOf(context).width < 400 ? 8 : 12,
+),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -776,7 +836,11 @@ return SizedBox(
                                           .colorScheme
                                           .onSurface
                                           .withValues(alpha: 0.7),
-                                      fontSize: 12,
+                                      fontSize: MediaQuery.sizeOf(context).width < 400
+    ? 11
+    : MediaQuery.sizeOf(context).width < 600
+        ? 12
+        : 14,
                                     ),
                                   ),
                                 ],
