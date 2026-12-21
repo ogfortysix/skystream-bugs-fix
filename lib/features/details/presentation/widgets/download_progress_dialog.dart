@@ -192,6 +192,8 @@ class DownloadProgressDialog extends ConsumerWidget {
             const SizedBox(width: 4),
             Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
