@@ -283,8 +283,8 @@ class _EpisodeItemCardState extends State<_EpisodeItemCard> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: SizedBox(
-                      width: 120,
-                      height: 68,
+                      width: thumbnailWidth,
+                      height: thumbnailHeight,
                       child:
                           widget.imageUrl != null && widget.imageUrl!.isNotEmpty
                          ? CachedNetworkImage(
