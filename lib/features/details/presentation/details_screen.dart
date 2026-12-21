@@ -644,19 +644,21 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
                               _copyAnimeTitle(context, item.title),
                           child: item.logoUrl != null
                               ? CachedNetworkImage(
-                                  imageUrl: item.logoUrl!,
-                                  httpHeaders: artworkHeaders(item),
-                                  height: 50,
-                                  fit: BoxFit.contain,
-                                  alignment: Alignment.centerLeft,
-                                  errorWidget: (_, _, _) => Text(
-                                    item.title,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headlineSmall
-                                        ?.copyWith(fontWeight: FontWeight.bold),
-                                  ),
-                                )
+    imageUrl: item.logoUrl!,
+    httpHeaders: artworkHeaders(item),
+    height: 50,
+    memCacheHeight:
+        (50 * MediaQuery.devicePixelRatioOf(context)).round(),
+    fit: BoxFit.contain,
+    alignment: Alignment.centerLeft,
+    errorWidget: (_, _, _) => Text(
+      item.title,
+      style: Theme.of(context)
+          .textTheme
+          .headlineSmall
+          ?.copyWith(fontWeight: FontWeight.bold),
+    ),
+  )
                               : Text(
                                   item.title,
                                   style: Theme.of(context)
