@@ -631,8 +631,9 @@ class _DetailsScreenState extends ConsumerState<DetailsScreen> {
   ),
   errorWidget: (_, _, _) =>
       ThumbnailErrorPlaceholder(label: item.title),
-),
-                  ),
+                      ),
+                   ),
+                ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
