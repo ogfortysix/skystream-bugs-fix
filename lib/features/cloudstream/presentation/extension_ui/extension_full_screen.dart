@@ -322,7 +322,15 @@ class _ExtensionFullScreenState extends State<ExtensionFullScreen> with WidgetsB
     final above = index == null ? const <UiWindow>[] : session.windows.sublist(index + 1);
     final padding = MediaQuery.paddingOf(context);
     final screenSize = MediaQuery.sizeOf(context);
-    final dialogMaxWidth = screenSize.width < 600
+final contentPadding = screenSize.width < 600
+    ? 16.0
+    : screenSize.width < 1024
+        ? 20.0
+        : screenSize.width < 2048
+            ? 24.0
+            : screenSize.width < 3000
+                ? 28.0
+                : 32.0;    final dialogMaxWidth = screenSize.width < 600
         ? 560.0
         : screenSize.width < 1024
             ? 680.0
@@ -358,11 +366,10 @@ class _ExtensionFullScreenState extends State<ExtensionFullScreen> with WidgetsB
                       excluding: above.isNotEmpty,
                       child: isPage
                           ? _Fill(node: window.root, session: session, android: widget.android)
-                          : SingleChildScrollView(
-                              padding: const EdgeInsets.all(16),
-                              child: UiNodeView(node: window.root, session: session),
-                            ),
-                    ),
+: SingleChildScrollView(
+    padding: EdgeInsets.all(contentPadding),
+    child: UiNodeView(node: window.root, session: session),
+  ),                    ),
                   ),
                 if (_ios)
                   Positioned(
@@ -389,11 +396,10 @@ class _ExtensionFullScreenState extends State<ExtensionFullScreen> with WidgetsB
                       child: Card(
                         child: FocusScope(
                           autofocus: dialog == above.last,
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.all(16),
-                            child: UiNodeView(node: dialog.root, session: session),
-                          ),
-                        ),
+child: SingleChildScrollView(
+  padding: EdgeInsets.all(contentPadding),
+  child: UiNodeView(node: dialog.root, session: session),
+),                        ),
                       ),
                     ),
                   ),
