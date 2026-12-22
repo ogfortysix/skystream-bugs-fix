@@ -664,107 +664,109 @@ class _DetailsEpisodeFilterBarState
 
     final int batchCount = (filteredEpisodes.length / widget.batchSize).ceil();
 
+    
     return SizedBox(
-  height: 40,
-  child: SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (isMixed) ...[
-            _buildLanguageToggle(context, selectedDub),
-            const SizedBox(width: 8),
-          ],
-          if (filteredEpisodes.length > widget.batchSize) ...[
-            ListenableBuilder(
-              listenable: _dropdownFocusNode,
-              builder: (context, _) {
-                final isFocused = showFocusIndicator(
-                  context,
-                  _dropdownFocusNode.hasFocus,
-                );
-                return Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainer,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: isFocused ? Colors.white : Colors.transparent,
-                      width: 2,
-                    ),
-                  ),
-                  child: Center(
-                    child: DropdownButton<int>(
-                      focusNode: _dropdownFocusNode,
-                      value: selectedIndex,
-                      dropdownColor: Theme.of(context)
-                          .colorScheme
-                          .surfaceContainerHigh,
-                      underline: const SizedBox(),
-                      elevation: 4,
-                      borderRadius: BorderRadius.circular(12),
-                      style: Theme.of(context).textTheme.bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.bold),
-                      icon: Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        size: 20,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+      height: 40,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (isMixed) ...[
+              _buildLanguageToggle(context, selectedDub),
+              const SizedBox(width: 8),
+            ],
+            if (filteredEpisodes.length > widget.batchSize) ...[
+              ListenableBuilder(
+                listenable: _dropdownFocusNode,
+                builder: (context, _) {
+                  final isFocused = showFocusIndicator(
+                    context,
+                    _dropdownFocusNode.hasFocus,
+                  );
+                  return Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surfaceContainer,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: isFocused ? Colors.white : Colors.transparent,
+                        width: 2,
                       ),
-                      items: List.generate(batchCount, (index) {
-                        final start = index * widget.batchSize + 1;
-                        final end = ((index + 1) * widget.batchSize).clamp(
-                          1,
-                          filteredEpisodes.length,
-                        );
-                        return DropdownMenuItem(
-                          value: index,
-                          child: Text("$start-$end"),
-                        );
-                      }),
-                      onChanged: (val) {
-                        if (val != null) {
-                          ref
-                              .read(
-                                detailsControllerProvider(widget.itemUrl)
-                                    .notifier,
-                              )
-                              .setRangeIndex(val);
-                        }
-                      },
                     ),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(width: 8),
-          ],
-          Material(
-            color: Colors.transparent,
-            child: Ink(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceContainer,
-                borderRadius: BorderRadius.circular(10),
+                    child: Center(
+                      child: DropdownButton<int>(
+                        focusNode: _dropdownFocusNode,
+                        value: selectedIndex,
+                        dropdownColor: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainerHigh,
+                        underline: const SizedBox(),
+                        elevation: 4,
+                        borderRadius: BorderRadius.circular(12),
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                        icon: Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          size: 20,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                        items: List.generate(batchCount, (index) {
+                          final start = index * widget.batchSize + 1;
+                          final end = ((index + 1) * widget.batchSize).clamp(
+                            1,
+                            filteredEpisodes.length,
+                          );
+                          return DropdownMenuItem(
+                            value: index,
+                            child: Text("$start-$end"),
+                          );
+                        }),
+                        onChanged: (val) {
+                          if (val != null) {
+                            ref
+                                .read(
+                                  detailsControllerProvider(widget.itemUrl)
+                                      .notifier,
+                                )
+                                .setRangeIndex(val);
+                          }
+                        },
+                      ),
+                    ),
+                  );
+                },
               ),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(10),
-                onTap: () => ref
-                    .read(detailsControllerProvider(widget.itemUrl).notifier)
-                    .toggleSort(),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Icon(
-                    Icons.swap_vert_rounded,
-                    size: 22,
-                    color: isAscending
-                        ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).colorScheme.onSurfaceVariant,
+              const SizedBox(width: 8),
+            ],
+            Material(
+              color: Colors.transparent,
+              child: Ink(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(10),
+                  onTap: () => ref
+                      .read(detailsControllerProvider(widget.itemUrl).notifier)
+                      .toggleSort(),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Icon(
+                      Icons.swap_vert_rounded,
+                      size: 22,
+                      color: isAscending
+                          ? Theme.of(context).colorScheme.primary
+                          : Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
