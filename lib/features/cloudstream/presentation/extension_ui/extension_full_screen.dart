@@ -321,6 +321,17 @@ class _ExtensionFullScreenState extends State<ExtensionFullScreen> with WidgetsB
     final window = index == null ? null : session.windows[index];
     final above = index == null ? const <UiWindow>[] : session.windows.sublist(index + 1);
     final padding = MediaQuery.paddingOf(context);
+    final screenSize = MediaQuery.sizeOf(context);
+    final dialogMaxWidth = screenSize.width < 600
+        ? 560.0
+        : screenSize.width < 1024
+            ? 680.0
+            : screenSize.width < 2048
+            ? 800.0
+            : screenSize.width < 3000
+                ? 960.0
+                : 1100.0;
+    final dialogMaxHeight = math.min(screenSize.height * 0.85, 1000.0);
     final strip = _ios ? math.max(ExtensionFullScreen.edgeStrip, padding.left) : 0.0;
     final isPage = window != null && _pages(window.root) == 1;
     // SkyStream's × on desktops, but over a page that's the top window: its own serves, and steps aside with it.
@@ -371,7 +382,10 @@ class _ExtensionFullScreenState extends State<ExtensionFullScreen> with WidgetsB
                 for (final dialog in above)
                   Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 560, maxHeight: 640),
+                      constraints: BoxConstraints(
+                      maxWidth: dialogMaxWidth,
+                      maxHeight: dialogMaxHeight,
+                      ),
                       child: Card(
                         child: FocusScope(
                           autofocus: dialog == above.last,
