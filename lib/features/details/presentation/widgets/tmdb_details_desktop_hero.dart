@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../shared/widgets/thumbnail_error_placeholder.dart';
 import '../../../../core/models/tmdb_details.dart';
 import '../../../../core/storage/history_repository.dart';
+import '../../../../core/utils/image_utils.dart';
 import 'provider_search_section.dart';
 
 /// Vertical gap between the content groups of a details page - genres to the
@@ -168,11 +169,11 @@ class TmdbDetailsDesktopHero extends ConsumerWidget {
                       if (logoUrl != null)
                         CachedNetworkImage(
                           imageUrl: logoUrl,
-                          heighheight: MediaQuery.sizeOf(context).width < 1200
+                         height: MediaQuery.sizeOf(context).width < 1200
     ? 120
     : MediaQuery.sizeOf(context).width < 2000
         ? 160
-        : 200,t: 200,
+        : 200,
                           alignment: Alignment.centerLeft,
                           fit: BoxFit.contain,
                           placeholder: (_, _) => Text(
@@ -226,7 +227,7 @@ class TmdbDetailsDesktopHero extends ConsumerWidget {
     ? 280
     : MediaQuery.sizeOf(context).width < 2000
         ? 400
-        : 500, 400,
+        : 500,
                                   height: 6,
                                   clipBehavior: Clip.antiAlias,
                                   decoration: BoxDecoration(
@@ -345,7 +346,7 @@ class TmdbDetailsDesktopHero extends ConsumerWidget {
                               kDetailsGroupGap -
                               ProviderSearchSection.bottomInset,
                         ),
-                      ?nuvioCard,
+                                         if (nuvioCard != null) nuvioCard!,
                     ],
                   ),
                 ),
