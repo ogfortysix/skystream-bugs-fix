@@ -223,7 +223,7 @@ class TmdbDetailsDesktopHero extends ConsumerWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Container(
-                                  width:width: MediaQuery.sizeOf(context).width < 1200
+                                width: MediaQuery.sizeOf(context).width < 1200
     ? 280
     : MediaQuery.sizeOf(context).width < 2000
         ? 400
