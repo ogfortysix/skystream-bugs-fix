@@ -183,6 +183,17 @@ return ListTile(
 
   /// A checkbox, switch or radio with its words: one row, a tap anywhere taps the toggle.
   Widget _toggle(UiNode toggle, {required String title, required String? subtitle}) {
+        final screenWidth = MediaQuery.sizeOf(context).width;
+
+    final horizontalPadding = screenWidth < 600
+        ? 12.0
+        : screenWidth < 1024
+            ? 16.0
+            : screenWidth < 2048
+                ? 20.0
+                : screenWidth < 3000
+                    ? 24.0
+                    : 28.0;
     final onTap = toggle.enabled ? () => _click(toggle) : null;
     final control = switch (toggle.kind) {
       UiKind.switchToggle => Switch(value: toggle.checked, onChanged: onTap == null ? null : (_) => onTap()),
@@ -192,6 +203,7 @@ return ListTile(
     final isSwitch = toggle.kind == UiKind.switchToggle;
     return ListTile(
       key: ValueKey('toggle-${toggle.id}'),
+      contentPadding: EdgeInsets.symmetric(horizontal: horizontalPadding),
       title: Text(title),
       subtitle: subtitle == null ? null : Text(subtitle),
       leading: isSwitch ? null : control,
