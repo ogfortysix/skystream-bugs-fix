@@ -74,8 +74,20 @@ class _PageDialogState extends State<_PageDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final field = _field;
+      final screenWidth = MediaQuery.sizeOf(context).width;
+
+  final dialogMaxWidth = screenWidth < 600
+      ? 480.0
+      : screenWidth < 1024
+          ? 560.0
+          : screenWidth < 2048
+              ? 680.0
+              : screenWidth < 3000
+                  ? 800.0
+                  : 960.0;
     return AlertDialog(
-      scrollable: true,
+  scrollable: true,
+  constraints: BoxConstraints(maxWidth: dialogMaxWidth),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
