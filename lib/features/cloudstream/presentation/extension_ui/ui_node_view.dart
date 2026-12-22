@@ -53,13 +53,44 @@ class UiNodeView extends StatelessWidget {
     if (toggle != null) return _toggle(toggle.toggle, title: toggle.title, subtitle: toggle.subtitle);
     final tile = tappableTile(n);
     if (tile != null) {
-      return ListTile(
-        title: Text(tile.title),
-        subtitle: tile.subtitle == null ? null : Text(tile.subtitle!),
-        trailing: const Icon(Icons.chevron_right_rounded),
-        enabled: n.enabled,
-        onTap: () => _click(n),
-      );
+final width = MediaQuery.sizeOf(context).width;
+final horizontalPadding = width < 600
+    ? 12.0
+    : width < 1024
+        ? 16.0
+        : width < 2048
+            ? 20.0
+            : width < 3000
+                ? 24.0
+                : 28.0;
+
+final titleSize = width < 600
+    ? 14.0
+    : width < 1024
+        ? 15.0
+        : width < 2048
+            ? 16.0
+            : width < 3000
+                ? 17.0
+                : 18.0;
+
+return ListTile(
+  contentPadding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+  minVerticalPadding: 8,
+  title: Text(
+    tile.title,
+    style: TextStyle(fontSize: titleSize),
+  ),
+  subtitle: tile.subtitle == null
+      ? null
+      : Text(
+          tile.subtitle!,
+          style: TextStyle(fontSize: titleSize * 0.85),
+        ),
+  trailing: const Icon(Icons.chevron_right_rounded),
+  enabled: n.enabled,
+  onTap: () => _click(n),
+);
     }
     if (tappableImage(n) case final words?) return _iconButton(n, words: words);
     if (n.kind == UiKind.row) return _row(context, n);
