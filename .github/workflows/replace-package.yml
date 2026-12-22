@@ -1,0 +1,56 @@
+
+name: Replace Old Package Imports
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Replace old package imports
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          old = "package:skystream/"
+          new = "package:cloudstreamx/"
+
+          changed = []
+
+          for path in Path(".").rglob("*.dart"):
+              if ".git" in path.parts:
+                  continue
+
+              content = path.read_text(encoding="utf-8")
+
+              if old in content:
+                  path.write_text(
+                      content.replace(old, new),
+                      encoding="utf-8"
+                  )
+                  changed.append(str(path))
+
+          print(f"Updated {len(changed)} Dart files:")
+          for file in changed:
+              print(file)
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.dart'
+          if git diff --cached --quiet; then
+            echo "No old package imports found."
+          else
+            git commit -m "Replace old skystream package imports"
+            git push
+          fi
