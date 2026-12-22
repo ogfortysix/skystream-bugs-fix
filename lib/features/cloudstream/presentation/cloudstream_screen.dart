@@ -590,6 +590,8 @@ class _PluginIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final imageDecodeSize =
+    (40 * MediaQuery.devicePixelRatioOf(context)).round();
     final fallback = Container(
       width: 40,
       height: 40,
@@ -605,12 +607,14 @@ class _PluginIcon extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
       child: Image.network(
-        icon,
-        width: 40,
-        height: 40,
-        fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => fallback,
-        loadingBuilder: (context, child, progress) => progress == null ? child : fallback,
+  icon,
+  width: 40,
+  height: 40,
+  cacheWidth: imageDecodeSize,
+  cacheHeight: imageDecodeSize,
+  fit: BoxFit.cover,
+  errorBuilder: (_, _, _) => fallback,
+  loadingBuilder: (context, child, progress) => progress == null ? child : fallback,
       ),
     );
   }
