@@ -726,10 +726,7 @@ Widget _buildListShimmer(BuildContext context) {
     cardWidth = 260;
   }
 
-  final isPortrait = ref.watch(
-  generalSettingsProvider.select((settings) => settings.isPortrait),
-);
-
+final isPortrait = MediaQuery.orientationOf(context) == Orientation.portrait;
 final imageHeight = cardWidth /
     (isPortrait ? (2 / 3) : (16 / 9));
   final listHeight = imageHeight + 40.0;
