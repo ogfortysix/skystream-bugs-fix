@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 
 import '../focus/app_focus.dart';
 import 'matte_glass_pill.dart';

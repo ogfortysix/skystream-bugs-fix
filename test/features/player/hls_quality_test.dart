@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/network/link_probe_service.dart';
-import 'package:skystream/features/player/domain/hls_quality.dart';
+import 'package:cloudstreamx/core/network/link_probe_service.dart';
+import 'package:cloudstreamx/features/player/domain/hls_quality.dart';
 
 void main() {
   group('qualityLadderOf', () {

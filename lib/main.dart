@@ -42,7 +42,7 @@ import 'core/services/notification_service.dart';
 import 'features/player/domain/qoe_log.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 
 import 'core/providers/locale_provider.dart';
 import 'core/network/clearance/clearance.dart';

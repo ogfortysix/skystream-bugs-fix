@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/features/player/domain/subtitle_search_target.dart';
+import 'package:cloudstreamx/core/domain/entity/multimedia_item.dart';
+import 'package:cloudstreamx/features/player/domain/subtitle_search_target.dart';
 
 MultimediaItem _item({
   String? imdbId,

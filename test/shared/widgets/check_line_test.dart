@@ -3,13 +3,13 @@ import 'dart:io';
 import 'package:challenge_browser/challenge_browser.dart';
 import 'package:flutter/material.dart' hide Step;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_checks.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
-import 'package:skystream/shared/widgets/check_line.dart';
+import 'package:cloudstreamx/core/network/clearance/clearance.dart';
+import 'package:cloudstreamx/core/network/clearance/clearance_solver.dart';
+import 'package:cloudstreamx/core/network/clearance/clearance_store.dart';
+import 'package:cloudstreamx/core/network/clearance/site_checks.dart';
+import 'package:cloudstreamx/core/network/clearance/site_keys.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/shared/widgets/check_line.dart';
 
 import '../../core/network/clearance/fakes.dart';
 

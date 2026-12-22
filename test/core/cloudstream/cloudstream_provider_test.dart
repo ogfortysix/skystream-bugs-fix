@@ -4,13 +4,13 @@ library;
 
 import 'package:cs3_engine/cs3_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_models.dart';
-import 'package:skystream/core/cloudstream/cloudstream_provider.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/utils/stream_quality_sorter.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
+import 'package:cloudstreamx/core/cloudstream/cloudstream_engine.dart';
+import 'package:cloudstreamx/core/cloudstream/cloudstream_models.dart';
+import 'package:cloudstreamx/core/cloudstream/cloudstream_provider.dart';
+import 'package:cloudstreamx/core/domain/entity/multimedia_item.dart';
+import 'package:cloudstreamx/core/extensions/base_provider.dart';
+import 'package:cloudstreamx/core/utils/stream_quality_sorter.dart';
+import 'package:cloudstreamx/features/settings/presentation/player_settings_provider.dart';
 
 void main() {
   group('episode tokens', () {

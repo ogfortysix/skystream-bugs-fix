@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/providers/device_info_provider.dart';
-import 'package:skystream/core/providers/device_memory.dart';
-import 'package:skystream/core/storage/history_repository.dart';
-import 'package:skystream/core/storage/storage_service.dart';
-import 'package:skystream/features/player/presentation/vlc/vlc_player_controls.dart';
-import 'package:skystream/features/player/presentation/vlc/vlc_player_screen.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/core/domain/entity/multimedia_item.dart';
+import 'package:cloudstreamx/core/providers/device_info_provider.dart';
+import 'package:cloudstreamx/core/providers/device_memory.dart';
+import 'package:cloudstreamx/core/storage/history_repository.dart';
+import 'package:cloudstreamx/core/storage/storage_service.dart';
+import 'package:cloudstreamx/features/player/presentation/vlc/vlc_player_controls.dart';
+import 'package:cloudstreamx/features/player/presentation/vlc/vlc_player_screen.dart';
+import 'package:cloudstreamx/features/settings/presentation/player_settings_provider.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 import 'package:vlc_player/vlc_player.dart';
 
 /// Entering picture-in-picture must not restart the film.

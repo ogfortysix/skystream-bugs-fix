@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/storage/settings_repository.dart';
-import 'package:skystream/features/player/domain/subtitle_style.dart';
-import 'package:skystream/features/settings/presentation/player_settings_provider.dart';
-import 'package:skystream/features/settings/presentation/widgets/settings_widgets.dart';
-import 'package:skystream/features/settings/presentation/widgets/subtitle_appearance_settings.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/core/storage/settings_repository.dart';
+import 'package:cloudstreamx/features/player/domain/subtitle_style.dart';
+import 'package:cloudstreamx/features/settings/presentation/player_settings_provider.dart';
+import 'package:cloudstreamx/features/settings/presentation/widgets/settings_widgets.dart';
+import 'package:cloudstreamx/features/settings/presentation/widgets/subtitle_appearance_settings.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 
 import '../player/vlc_screen_harness.dart' show MemorySettings;
 

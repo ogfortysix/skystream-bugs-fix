@@ -5,14 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:skystream/core/storage/settings_repository.dart';
-import 'package:skystream/core/storage/storage_service.dart';
-import 'package:skystream/core/theme/theme_provider.dart';
-import 'package:skystream/features/settings/presentation/app_version_provider.dart';
-import 'package:skystream/features/settings/presentation/cache_provider.dart';
-import 'package:skystream/features/settings/presentation/general_settings_provider.dart';
-import 'package:skystream/features/settings/presentation/settings_screen.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/core/storage/settings_repository.dart';
+import 'package:cloudstreamx/core/storage/storage_service.dart';
+import 'package:cloudstreamx/core/theme/theme_provider.dart';
+import 'package:cloudstreamx/features/settings/presentation/app_version_provider.dart';
+import 'package:cloudstreamx/features/settings/presentation/cache_provider.dart';
+import 'package:cloudstreamx/features/settings/presentation/general_settings_provider.dart';
+import 'package:cloudstreamx/features/settings/presentation/settings_screen.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 
 /// SkyStream is GPL-3.0, and the GPL asks an interactive program to show its
 /// legal notices: who holds the copyright, that there is no warranty, that it

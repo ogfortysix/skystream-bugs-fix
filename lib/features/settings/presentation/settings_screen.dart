@@ -12,7 +12,7 @@ import 'full_screen_mode_provider.dart';
 import 'general_settings_provider.dart';
 import 'app_version_provider.dart';
 
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/router/app_router.dart';

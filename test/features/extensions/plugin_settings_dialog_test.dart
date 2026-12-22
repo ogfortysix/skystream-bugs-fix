@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/extensions/models/extension_plugin.dart';
-import 'package:skystream/core/storage/extension_repository.dart';
-import 'package:skystream/core/storage/settings_repository.dart';
-import 'package:skystream/core/theme/app_theme.dart';
-import 'package:skystream/features/extensions/screens/plugin_settings_dialog.dart';
-import 'package:skystream/features/settings/presentation/widgets/settings_widgets.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/core/extensions/base_provider.dart';
+import 'package:cloudstreamx/core/extensions/extension_manager.dart';
+import 'package:cloudstreamx/core/extensions/models/extension_plugin.dart';
+import 'package:cloudstreamx/core/storage/extension_repository.dart';
+import 'package:cloudstreamx/core/storage/settings_repository.dart';
+import 'package:cloudstreamx/core/theme/app_theme.dart';
+import 'package:cloudstreamx/features/extensions/screens/plugin_settings_dialog.dart';
+import 'package:cloudstreamx/features/settings/presentation/widgets/settings_widgets.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 
 /// Plugin settings used to be a pushed page. On a television that meant losing
 /// the extensions list - and the gear the focus was on - to read three

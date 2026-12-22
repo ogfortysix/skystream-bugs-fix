@@ -4,16 +4,16 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:skystream/core/extensions/base_provider.dart';
-import 'package:skystream/core/extensions/extension_manager.dart';
-import 'package:skystream/core/extensions/models/extension_plugin.dart';
-import 'package:skystream/core/extensions/models/extension_repository.dart';
-import 'package:skystream/core/extensions/providers.dart';
-import 'package:skystream/core/extensions/services/plugin_storage_service.dart';
-import 'package:skystream/core/extensions/services/repository_service.dart';
-import 'package:skystream/core/storage/settings_repository.dart';
-import 'package:skystream/core/storage/storage_service.dart';
-import 'package:skystream/features/extensions/providers/extensions_controller.dart';
+import 'package:cloudstreamx/core/extensions/base_provider.dart';
+import 'package:cloudstreamx/core/extensions/extension_manager.dart';
+import 'package:cloudstreamx/core/extensions/models/extension_plugin.dart';
+import 'package:cloudstreamx/core/extensions/models/extension_repository.dart';
+import 'package:cloudstreamx/core/extensions/providers.dart';
+import 'package:cloudstreamx/core/extensions/services/plugin_storage_service.dart';
+import 'package:cloudstreamx/core/extensions/services/repository_service.dart';
+import 'package:cloudstreamx/core/storage/settings_repository.dart';
+import 'package:cloudstreamx/core/storage/storage_service.dart';
+import 'package:cloudstreamx/features/extensions/providers/extensions_controller.dart';
 
 /// Where a plugin's updates may come from: the repository it was installed
 /// from, and nowhere else.

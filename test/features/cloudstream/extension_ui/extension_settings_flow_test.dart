@@ -7,12 +7,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/cloudstream/cloudstream_engine.dart';
-import 'package:skystream/core/cloudstream/cloudstream_models.dart';
-import 'package:skystream/core/cloudstream/cloudstream_repository.dart';
-import 'package:skystream/core/providers/device_info_provider.dart';
-import 'package:skystream/features/cloudstream/presentation/cloudstream_screen.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/core/cloudstream/cloudstream_engine.dart';
+import 'package:cloudstreamx/core/cloudstream/cloudstream_models.dart';
+import 'package:cloudstreamx/core/cloudstream/cloudstream_repository.dart';
+import 'package:cloudstreamx/core/providers/device_info_provider.dart';
+import 'package:cloudstreamx/features/cloudstream/presentation/cloudstream_screen.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 
 const _info = CsPluginInfo(
   internalName: 'Alpha',

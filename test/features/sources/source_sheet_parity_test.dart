@@ -3,16 +3,16 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/domain/entity/multimedia_item.dart';
-import 'package:skystream/core/network/link_probe_service.dart';
-import 'package:skystream/core/nuvio/data/nuvio_stream_service.dart';
-import 'package:skystream/core/nuvio/models/nuvio_models.dart';
-import 'package:skystream/core/theme/app_theme.dart';
-import 'package:skystream/features/details/presentation/tmdb_details_controller.dart';
-import 'package:skystream/features/details/presentation/widgets/episode_picker_sheet.dart';
-import 'package:skystream/features/sources/presentation/plugin_sources_sheet.dart';
-import 'package:skystream/features/sources/presentation/source_sheet_widgets.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/core/domain/entity/multimedia_item.dart';
+import 'package:cloudstreamx/core/network/link_probe_service.dart';
+import 'package:cloudstreamx/core/nuvio/data/nuvio_stream_service.dart';
+import 'package:cloudstreamx/core/nuvio/models/nuvio_models.dart';
+import 'package:cloudstreamx/core/theme/app_theme.dart';
+import 'package:cloudstreamx/features/details/presentation/tmdb_details_controller.dart';
+import 'package:cloudstreamx/features/details/presentation/widgets/episode_picker_sheet.dart';
+import 'package:cloudstreamx/features/sources/presentation/plugin_sources_sheet.dart';
+import 'package:cloudstreamx/features/sources/presentation/source_sheet_widgets.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 
 class _FakeNuvio implements NuvioStreamService {
   @override

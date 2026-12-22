@@ -35,16 +35,16 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:skystream/core/extensions/engine/js_engine.dart';
-import 'package:skystream/core/network/clearance/challenge_triage.dart';
-import 'package:skystream/core/network/clearance/clearance.dart';
-import 'package:skystream/core/network/clearance/clearance_interceptor.dart';
-import 'package:skystream/core/network/clearance/clearance_solver.dart';
-import 'package:skystream/core/network/clearance/clearance_store.dart';
-import 'package:skystream/core/network/clearance/site_keys.dart';
-import 'package:skystream/core/network/clearance/widget_tap.dart';
-import 'package:skystream/core/network/dio_client_provider.dart';
-import 'package:skystream/core/providers/device_info_provider.dart';
+import 'package:cloudstreamx/core/extensions/engine/js_engine.dart';
+import 'package:cloudstreamx/core/network/clearance/challenge_triage.dart';
+import 'package:cloudstreamx/core/network/clearance/clearance.dart';
+import 'package:cloudstreamx/core/network/clearance/clearance_interceptor.dart';
+import 'package:cloudstreamx/core/network/clearance/clearance_solver.dart';
+import 'package:cloudstreamx/core/network/clearance/clearance_store.dart';
+import 'package:cloudstreamx/core/network/clearance/site_keys.dart';
+import 'package:cloudstreamx/core/network/clearance/widget_tap.dart';
+import 'package:cloudstreamx/core/network/dio_client_provider.dart';
+import 'package:cloudstreamx/core/providers/device_info_provider.dart';
 
 import '../cloudstream/support.dart' show whilePumping;
 

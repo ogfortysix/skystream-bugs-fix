@@ -13,12 +13,12 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/extensions/engine/js_bytecode_compiler.dart';
-import 'package:skystream/core/extensions/engine/js_engine.dart';
-import 'package:skystream/core/extensions/engine/js_engine_worker.dart';
-import 'package:skystream/core/extensions/providers/js_based_provider.dart';
-import 'package:skystream/core/storage/extension_repository.dart';
-import 'package:skystream/core/storage/storage_service.dart';
+import 'package:cloudstreamx/core/extensions/engine/js_bytecode_compiler.dart';
+import 'package:cloudstreamx/core/extensions/engine/js_engine.dart';
+import 'package:cloudstreamx/core/extensions/engine/js_engine_worker.dart';
+import 'package:cloudstreamx/core/extensions/providers/js_based_provider.dart';
+import 'package:cloudstreamx/core/storage/extension_repository.dart';
+import 'package:cloudstreamx/core/storage/storage_service.dart';
 
 class _FakeExtensionRepository extends ExtensionRepository {
   _FakeExtensionRepository() : super(StorageService());

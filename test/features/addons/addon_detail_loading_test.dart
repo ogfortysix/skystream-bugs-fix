@@ -9,11 +9,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skystream/core/addons/data/addon_repository.dart';
-import 'package:skystream/core/addons/models/addon_meta.dart';
-import 'package:skystream/features/addons/presentation/addon_detail_screen.dart';
-import 'package:skystream/features/addons/presentation/addon_providers.dart';
-import 'package:skystream/l10n/generated/app_localizations.dart';
+import 'package:cloudstreamx/core/addons/data/addon_repository.dart';
+import 'package:cloudstreamx/core/addons/models/addon_meta.dart';
+import 'package:cloudstreamx/features/addons/presentation/addon_detail_screen.dart';
+import 'package:cloudstreamx/features/addons/presentation/addon_providers.dart';
+import 'package:cloudstreamx/l10n/generated/app_localizations.dart';
 
 import 'stremio_page_fakes.dart';
 
