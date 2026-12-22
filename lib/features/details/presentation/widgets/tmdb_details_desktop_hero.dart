@@ -5,8 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../shared/widgets/thumbnail_error_placeholder.dart';
 import '../../../../core/models/tmdb_details.dart';
-import '../../../../core/storage/history_repository.dart';
 import '../../../../core/utils/image_utils.dart';
+import '../../../../core/storage/history_repository.dart';
 import 'provider_search_section.dart';
 
 /// Vertical gap between the content groups of a details page - genres to the
