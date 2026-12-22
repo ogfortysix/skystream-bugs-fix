@@ -173,6 +173,17 @@ class _ExtensionSheetState extends State<ExtensionSheet> {
     final windows = _own;
     final bottom = windows.isEmpty ? null : windows.first;
     final top = windows.length > 1 ? windows.last : null;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+
+final contentPadding = screenWidth < 600
+    ? 16.0
+    : screenWidth < 1024
+        ? 20.0
+        : screenWidth < 2048
+            ? 24.0
+            : screenWidth < 3000
+                ? 28.0
+                : 32.0;
     return PopScope(
       canPop: _leaving,
       onPopInvokedWithResult: (didPop, _) {
@@ -197,7 +208,7 @@ class _ExtensionSheetState extends State<ExtensionSheet> {
           ),
           if (session.error case final error?)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              padding: EdgeInsets.symmetric(horizontal: contentPadding, vertical: 4),
               child: Text(
                 l10n.extensionSheetError(CloudStreamRepository.errorMessage(error)),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
@@ -227,8 +238,12 @@ class _ExtensionSheetState extends State<ExtensionSheet> {
                             builder: (context, constraints) => ExtensionPageRoom(
                               height: constraints.maxHeight,
                               child: SingleChildScrollView(
-                                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                                child: FocusTraversalGroup(
+padding: EdgeInsets.fromLTRB(
+  contentPadding,
+  0,
+  contentPadding,
+  contentPadding,
+),                                child: FocusTraversalGroup(
                                   policy: ReadingOrderTraversalPolicy(),
                                   child: UiNodeView(node: bottom.root, session: session),
                                 ),
@@ -256,42 +271,53 @@ class _Header extends StatelessWidget {
   final bool closable;
   final ExtensionUiSession session;
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 4, 0),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              title,
-              style: Theme.of(context).textTheme.titleLarge,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          if (closable)
-            IconButton(
-              tooltip: l10n.extensionSheetClose,
-              icon: const Icon(Icons.close_rounded),
-              onPressed: () => unawaited(session.close()),
-            ),
-          PopupMenuButton<void>(
-            tooltip: l10n.extensionSheetMore,
-            itemBuilder: (_) => [
-              PopupMenuItem<void>(
-                onTap: () => unawaited(session.close(force: true)),
-                child: Text(l10n.extensionSheetForceClose),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
+@override
+Widget build(BuildContext context) {
+  final l10n = AppLocalizations.of(context)!;
+  final screenWidth = MediaQuery.sizeOf(context).width;
 
+  final horizontalPadding = screenWidth < 600
+      ? 16.0
+      : screenWidth < 1024
+          ? 20.0
+          : screenWidth < 2048
+              ? 24.0
+              : screenWidth < 3000
+                  ? 28.0
+                  : 32.0;
+
+  return Padding(
+    padding: EdgeInsets.fromLTRB(horizontalPadding, 8, 4, 0),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            title,
+            style: Theme.of(context).textTheme.titleLarge,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        if (closable)
+          IconButton(
+            tooltip: l10n.extensionSheetClose,
+            icon: const Icon(Icons.close_rounded),
+            onPressed: () => unawaited(session.close()),
+          ),
+        PopupMenuButton<void>(
+          tooltip: l10n.extensionSheetMore,
+          itemBuilder: (_) => [
+            PopupMenuItem<void>(
+              onTap: () => unawaited(session.close(force: true)),
+              child: Text(l10n.extensionSheetForceClose),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+}  
 /// A second window (an alert, a sub-dialog), over the sheet: the only one the person can use. Its first
 /// control takes the focus, so a remote or keyboard acts on it at once.
 class _TopWindow extends StatefulWidget {
@@ -343,7 +369,6 @@ Widget build(BuildContext context) {
   final session = widget.session;
   final l10n = AppLocalizations.of(context)!;
   final screenWidth = MediaQuery.sizeOf(context).width;
-
   final maxWindowWidth = screenWidth < 600
       ? 480.0
       : screenWidth < 1024
@@ -353,7 +378,24 @@ Widget build(BuildContext context) {
               : screenWidth < 3000
                   ? 800.0
                   : 960.0;
-
+  final contentPadding = screenWidth < 600
+      ? 16.0
+      : screenWidth < 1024
+          ? 20.0
+          : screenWidth < 2048
+              ? 24.0
+              : screenWidth < 3000
+                  ? 28.0
+                  : 32.0;
+      final cardMargin = screenWidth < 600
+    ? 12.0
+    : screenWidth < 1024
+        ? 16.0
+        : screenWidth < 2048
+            ? 20.0
+            : screenWidth < 3000
+                ? 24.0
+                : 28.0;
   return Positioned.fill(
     child: Stack(
       children: [
@@ -364,7 +406,7 @@ Widget build(BuildContext context) {
             child: ConstrainedBox(
               constraints: BoxConstraints(maxWidth: maxWindowWidth),
               child: Card(
-                margin: const EdgeInsets.all(24),
+                margin: EdgeInsets.all(cardMargin),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -385,7 +427,12 @@ Widget build(BuildContext context) {
                         builder: (context, constraints) => ExtensionPageRoom(
                           height: constraints.maxHeight,
                           child: SingleChildScrollView(
-                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                           padding: EdgeInsets.fromLTRB(
+  contentPadding,
+  0,
+  contentPadding,
+  contentPadding,
+),
                             child: FocusScope(
                               node: _content,
                               child: FocusTraversalGroup(
