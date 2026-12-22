@@ -110,8 +110,12 @@ jobs:
         run: |
           flutter pub get
           flutter gen-l10n
-          dart run build_runner build --delete-conflicting-outputs
 
+      - name: Analyze search provider files
+        run: dart analyze lib/features/details/presentation/widgets/provider_search_section.dart lib/features/search/presentation/search_provider.dart
+
+      - name: Run build_runner
+        run: dart run build_runner build --delete-conflicting-outputs
       # Remove desktop TorrServer binaries to reduce APK size by ~104 MB
       # These are only needed for macOS, Windows, and Linux
       - name: Strip Desktop Binaries
