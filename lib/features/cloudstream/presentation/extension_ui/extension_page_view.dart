@@ -49,13 +49,24 @@ class ExtensionPageView extends StatelessWidget {
   /// Takes the keyboard and the D-pad as it shows: the full-screen view's page (Phase 7c's §2).
   final bool autofocus;
 
-  /// The page's height: half the screen's, between 300 and 440 logical pixels, and within [room] (the visible height
-  /// of the scroll area it's in) leaving room for its window's own words and buttons. When the room is short, never
-  /// more than half of it: the rest scrolls the window by touch, which a page's own drags don't.
+   /// The page's height adapts to screen width, and stays within [room]
+  /// while leaving room for its window's own words and buttons.
   static double heightFor(Size screen, {double? room}) {
-    final height = (screen.height * 0.5).clamp(300.0, 440.0);
+    final maxHeight = screen.width < 600
+        ? 440.0
+        : screen.width < 1024
+            ? 520.0
+            : screen.width < 2048
+                ? 600.0
+                : screen.width < 3000
+                    ? 680.0
+                    : 760.0;
+
+    final height =
+        (screen.height * 0.5).clamp(300.0, maxHeight).toDouble();
+
     if (room == null || !room.isFinite) return height;
-    return math.min(height, math.max(room - _reserve, room / 2));
+    return math.min(height, math.max(room - _reserve, room / 2)).toDouble();
   }
 
   /// A page window's own words and buttons, about: a heading, a line, a row of buttons, and the paddings.
