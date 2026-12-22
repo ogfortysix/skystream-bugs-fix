@@ -44,13 +44,29 @@ Future<void> showExtensionSheet(
       builder: (_) => body,
     );
   }
-  return showDialog<void>(
-    context: context,
-    barrierDismissible: false,
-    builder: (_) => Dialog(
-      child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560, maxHeight: 640), child: body),
+final dialogMaxWidth = size.width < 1024
+    ? 560.0
+    : size.width < 2048
+        ? 800.0
+        : size.width < 3000
+            ? 960.0
+            : 1100.0;
+
+final dialogMaxHeight = (size.height * 0.85).clamp(0.0, 1000.0).toDouble();
+
+return showDialog<void>(
+  context: context,
+  barrierDismissible: false,
+  builder: (_) => Dialog(
+    child: ConstrainedBox(
+      constraints: BoxConstraints(
+        maxWidth: dialogMaxWidth,
+        maxHeight: dialogMaxHeight,
+      ),
+      child: body,
     ),
-  );
+  ),
+);
 }
 
 /// The sheet's content: the extension's windows as they change, until they're gone.
@@ -321,60 +337,77 @@ class _TopWindowState extends State<_TopWindow> {
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final window = widget.window;
-    final session = widget.session;
-    final l10n = AppLocalizations.of(context)!;
-    return Positioned.fill(
-      child: Stack(
-        children: [
-          const ModalBarrier(dismissible: false, color: Colors.black54),
-          ExcludeFocus(
-            excluding: !widget.active,
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 480),
-                child: Card(
-                  margin: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      if (window.cancelable)
-                        Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: IconButton(
-                            tooltip: l10n.extensionSheetClose,
-                            icon: const Icon(Icons.close_rounded),
-                            onPressed: () => unawaited(session.act(window.root.id, 'close')),
+@override
+Widget build(BuildContext context) {
+  final window = widget.window;
+  final session = widget.session;
+  final l10n = AppLocalizations.of(context)!;
+  final screenWidth = MediaQuery.sizeOf(context).width;
+
+  final maxWindowWidth = screenWidth < 600
+      ? 480.0
+      : screenWidth < 1024
+          ? 560.0
+          : screenWidth < 2048
+              ? 680.0
+              : screenWidth < 3000
+                  ? 800.0
+                  : 960.0;
+
+  return Positioned.fill(
+    child: Stack(
+      children: [
+        const ModalBarrier(dismissible: false, color: Colors.black54),
+        ExcludeFocus(
+          excluding: !widget.active,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: maxWindowWidth),
+              child: Card(
+                margin: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (window.cancelable)
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: IconButton(
+                          tooltip: l10n.extensionSheetClose,
+                          icon: const Icon(Icons.close_rounded),
+                          onPressed: () => unawaited(
+                            session.act(window.root.id, 'close'),
                           ),
                         ),
-                      Flexible(
-                        child: LayoutBuilder(
-                          builder: (context, constraints) => ExtensionPageRoom(
-                            height: constraints.maxHeight,
-                            child: SingleChildScrollView(
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                              child: FocusScope(
-                                node: _content,
-                                child: FocusTraversalGroup(
-                                  policy: ReadingOrderTraversalPolicy(),
-                                  child: UiNodeView(node: window.root, session: session),
+                      ),
+                    Flexible(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) => ExtensionPageRoom(
+                          height: constraints.maxHeight,
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                            child: FocusScope(
+                              node: _content,
+                              child: FocusTraversalGroup(
+                                policy: ReadingOrderTraversalPolicy(),
+                                child: UiNodeView(
+                                  node: window.root,
+                                  session: session,
                                 ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }
+} 
